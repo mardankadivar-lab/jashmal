@@ -32,7 +32,7 @@ import type { EstudioData } from "@/components/misterio/EstudioMisterio";
 const TITULO = "La bendición que tuvo que enterrarse";
 const SERIE = "Serie «Parashá» · entre Toldot y Vayetzé";
 const GANCHO =
-  "Yaakov recibió la bendición más grande de la Torá. Esa misma noche salió huyendo de su casa, y no volvió en veintidós años.";
+  "Yaakov recibió la bendición más grande de la Torá y tuvo que huir de su casa. Según el Talmud, estuvo treinta y seis años lejos de su padre, y se le cuentan veintidós.";
 
 export const data: EstudioData = {
   slug: "grano-de-trigo",
@@ -216,11 +216,11 @@ export const data: EstudioData = {
       },
       {
         etiqueta: "Lo que dice el Talmud.",
-        texto: `(Verificado, Megillah 17a, y en paralelo Seder Olam Rabbah 2.) El cómputo completo es este: Yaakov tenía 63 años cuando lo bendijo su padre; estuvo 14 años escondido estudiando en la casa de Ever; llegó al pozo de Aram Naharáim a los 77; estuvo 20 años en casa de Labán; y después se demoró dos años más en el camino de vuelta —dieciocho meses en Sucot y seis meses en Bet El. Y la baraitá concluye: נִמְצָא יוֹסֵף שֶׁפֵּירַשׁ מֵאָבִיו עֶשְׂרִים וּשְׁתַּיִם שָׁנָה, כְּשֵׁם שֶׁפֵּירַשׁ יַעֲקֹב אָבִינוּ מֵאָבִיו — דְּיַעֲקֹב תְּלָתִין וְשִׁיתָּא הָוְיָין! אֶלָּא: אַרְבֵּיסַר דַּהֲוָה בְּבֵית עֵבֶר לָא חָשֵׁיב לְהוּ — «Resulta que Yosef estuvo separado de su padre veintidós años, igual que Yaakov nuestro padre estuvo separado del suyo — ¡pero los de Yaakov serían treinta y seis! Más bien: los catorce que estuvo en la casa de Ever no se le cuentan».`,
+        texto: `Lo cuenta en Megilá 17a, y las edades y los tramos están también en Séder Olam Rabá 2. El cómputo completo es este: Yaakov tenía 63 años cuando lo bendijo su padre; estuvo 14 años escondido estudiando en la casa de Ever; llegó al pozo de Aram Naharáim a los 77; estuvo 20 años en casa de Labán; y después se demoró dos años más en el camino de vuelta —dieciocho meses en Sucot y seis meses en Bet El. Una baraitá compara las dos ausencias, y la guemará pregunta y responde enseguida: נִמְצָא יוֹסֵף שֶׁפֵּירַשׁ מֵאָבִיו עֶשְׂרִים וּשְׁתַּיִם שָׁנָה, כְּשֵׁם שֶׁפֵּירַשׁ יַעֲקֹב אָבִינוּ מֵאָבִיו — דְּיַעֲקֹב תְּלָתִין וְשִׁיתָּא הָוְיָין! אֶלָּא: אַרְבֵּיסַר דַּהֲוָה בְּבֵית עֵבֶר לָא חָשֵׁיב לְהוּ — «Resulta que Yosef estuvo separado de su padre veintidós años, igual que Yaakov nuestro padre estuvo separado del suyo — ¡pero los de Yaakov serían treinta y seis! Más bien: los catorce que estuvo en la casa de Ever no se le cuentan».`,
       },
       {
         etiqueta: "Así que hay tres números legítimos, y ninguno es 21.",
-        texto: `20 — los años literales con Labán (Bereshit 31:38 y 31:41). 22 — la ausencia del padre, la que el Talmud equipara (Megilá 17a). 36 — el arco entero fuera de casa, Ever incluido (Megilá 17a). En este estudio usamos 22, y por una razón que no es estética: es el número que el Talmud eligió para equiparar al padre con el hijo. Yaakov estuvo veintidós años lejos de Itzjak; Yosef estuvo veintidós años lejos de Yaakov. El mismo plazo, cobrado dos veces, una generación más abajo. Eso no es una curiosidad numérica: es la estructura del exilio repitiéndose, y es exactamente el tema de este estudio.`,
+        texto: `20 — los años literales con Labán (Bereshit 31:38 y 31:41). 22 — los años lejos de su padre que se le cuentan, los que el Talmud equipara con los de Yosef (Megilá 17a). 36 — el arco entero fuera de casa, Ever incluido (Megilá 17a). En este estudio usamos 22, y por una razón que no es estética: es el número que el Talmud eligió para equiparar al padre con el hijo. A Yaakov se le cuentan veintidós años lejos de Itzjak; Yosef estuvo veintidós años lejos de Yaakov. El mismo número, en el padre y en el hijo. Eso no es una curiosidad numérica: es la estructura del exilio repitiéndose, y es exactamente el tema de este estudio. Según Rashi, la cuenta es de Yaakov: son los años en que no cumplió el honor a su padre y a su madre, y el golpe lo recibe él, en el duelo por su hijo. A Yosef no le atribuye ninguna deuda (Rashi a Bereshit 37:34). Rashi habla de Yaakov: a quien ha perdido a un hijo, o lleva años sin verlo, no le explica su dolor ni le busca una culpa.`,
       },
       {
         etiqueta: "El exilio, folio por folio.",
@@ -243,7 +243,7 @@ export const data: EstudioData = {
       {
         head: "פְּשָׁט — Pshat · la lectura llana",
         parrafos: [
-          `Un padre ciego bendice al hijo equivocado, o al que creía equivocado. El hermano mayor llega tarde y grita. El padre tiembla, entiende y confirma: gam baruj yihyé, además bendito quedará. El bendecido sale huyendo esa misma noche y no vuelve en veintidós años. En el camino lo engañan con una mujer, le cambian el salario diez veces, pelea de noche con algo que no es un hombre, se queda cojo, y le cambian el nombre. El hermano, mientras tanto, no cambia en nada.`,
+          `Un padre ciego bendice al hijo equivocado, o al que creía equivocado. El hermano mayor llega tarde y grita. El padre tiembla, entiende y confirma: gam baruj yihyé, además bendito quedará. El bendecido sale huyendo y tarda más de veinte años en volver. En el camino lo engañan con una mujer, le cambian el salario diez veces, pelea de noche con algo que no es un hombre, se queda cojo, y le cambian el nombre. El hermano, mientras tanto, no cambia en nada.`,
           `Eso es lo que pasó. Lo demás es cómo se lee.`,
         ],
       },
@@ -277,7 +277,7 @@ export const data: EstudioData = {
           `La lectura mística de todo esto, con las fuentes de arriba en la mano: la klipá precede al fruto y existe para bien del fruto (Beit Yaakov, Jayei Sará 39:1). No es un accidente del mundo: es el orden del mundo — primero lo de afuera, después el cerebro de adentro (Sod Yesharim, Sucot 46:1). Y lo de afuera, cuando cumple su turno, no se tira: se vuelve el techo bajo el cual se cumple una mitzvá. Pesólet goren ve-yákev. El desecho de la era sostiene la sucá.`,
           `Según esta lectura —y lo decimos así, porque no es la posición central del Arizal— lo que empezó siendo cáscara puede terminar sirviendo al grano hasta volverse suyo. La Cabalá luriana corriente dice que de la klipá se extraen las chispas y la klipá se aniquila (bilá ha-mávet la-netzaj, Yeshayahu 25:8). Izhbitz y Radzyn, y lo que en Jabad se llama it'hapjá, van más lejos: la oscuridad misma se vuelve luz. Este estudio camina por el segundo sendero y lo nombra.`,
           `Y el Talmud puso el ejemplo antes que nosotros: Obadiá (Sanedrín 39b). La cáscara dio fruto y el fruto se hizo cáscara, y el hacha que corta a Edom tiene mango edomita.`,
-          `Una última cosa, y es de letras otra vez. Rabí Najman dijo que Yaakov mereció jen y que bendijo a sus hijos con jen, uno por uno (Likutei Moharán 1:4:1). Si la gracia es jet más nun —vida entregada a lo que no tiene nada propio— entonces lo que Yaakov trajo del exilio no fue la bendición que se llevó. Fue lo que la bendición se volvió después de enterrarse veintidós años. Salió de su casa con una bendición robada en la boca y volvió con gracia en las manos, suficiente para repartirla entre doce hijos y que le sobrara para el que faltaba.`,
+          `Una última cosa, y es de letras otra vez. Rabí Najman dijo que Yaakov mereció jen y que bendijo a sus hijos con jen, uno por uno (Likutei Moharán 1:4:1). Si la gracia es jet más nun —vida entregada a lo que no tiene nada propio— entonces lo que Yaakov trajo del exilio no fue la bendición que se llevó. Fue lo que la bendición se volvió después de enterrarse los veintidós años que se le cuentan. Salió de su casa con una bendición robada en la boca y volvió con gracia en las manos, suficiente para repartirla entre doce hijos y que le sobrara para el que faltaba.`,
         ],
       },
     ],
@@ -289,7 +289,7 @@ export const data: EstudioData = {
       "Cerremos los libros. Lo que sigue no trae ninguna fuente nueva: solo mira lo que ya quedó dicho.",
     parrafos: [
       {
-        texto: `Lo primero que hay que aceptar es el silencio. Entre la mano del padre sobre la cabeza y el primer fruto hay veintidós años, y en ninguno de ellos se ve nada. Si te bendijeron y no pasó nada, no estás ante el fracaso de la bendición. Estás en el tramo normal.`,
+        texto: `Lo primero que hay que aceptar es el silencio. Entre la mano del padre sobre la cabeza y el primer fruto hay muchos años, y en ninguno de ellos se ve nada. Si te bendijeron y no pasó nada, no estás ante el fracaso de la bendición. Estás en el tramo normal.`,
       },
       {
         texto: `Y el tramo es a oscuras. No hay un solo testigo bajo la tierra. Nadie que mire desde arriba puede distinguir un grano que se está deshaciendo para brotar de un grano que simplemente se podrió. Tú tampoco puedes, desde adentro. Esa es la parte que de verdad cuesta: no la dificultad, sino la imposibilidad de saber, mientras ocurre, de qué lado está lo que te ocurre.`,
@@ -298,7 +298,7 @@ export const data: EstudioData = {
         texto: `Mira la lista de lo que le pasó. Lo engañaron con la mujer que amaba. Le cambiaron el salario diez veces. Peleó de noche con algo que no era un hombre y amaneció cojo. Le cambiaron el nombre. Ninguna de esas cosas se parece a una bendición, y todas estaban dentro de ella.`,
       },
       {
-        texto: `Y después está el hermano, que es la parte incómoda. Esav no cambió. En veintidós años no le pasó nada: ni exilio, ni engaño, ni lucha, ni cojera, ni nombre nuevo. El que se quedó quieto siguió intacto. Si alguna vez miraste a alguien que no fue tocado por nada mientras a ti te deshacían, esa comparación es vieja y está en el texto. Lo que no se transforma no es lo que fue bendecido. Es lo que estuvo alrededor.`,
+        texto: `Y después está el hermano, que es la parte incómoda. Esav no cambió. En todos esos años no le pasó nada: ni exilio, ni engaño, ni lucha, ni cojera, ni nombre nuevo. El que se quedó quieto siguió intacto. Si alguna vez miraste a alguien que no fue tocado por nada mientras a ti te deshacían, esa comparación es vieja y está en el texto. Lo que no se transforma no es lo que fue bendecido. Es lo que estuvo alrededor.`,
       },
       {
         texto: `Hay un pensamiento más duro todavía, y hay que sostenerlo sin arreglarlo. Algunas de las cosas que te apretaron te protegían, y otras solo te apretaban. La cáscara que te guardó y la maleza que te imitaba se sienten igual por dentro. Desde el grano, el abrazo que lo contuvo hasta su hora y la presión que lo quería ahogar son la misma presión. Nadie puede decirte, estando tú abajo, cuál de las dos tienes encima. Eso no es una falla de tu discernimiento: es la condición de estar enterrado.`,
@@ -324,7 +324,7 @@ export const data: EstudioData = {
     items: [
       {
         etiqueta: "La idea principal.",
-        texto: `La bendición no actúa como un regalo: actúa como una semilla. Itzjak dijo gam baruj yihyé —«además, bendito quedará» (Bereshit 27:33)— y lo primero que hizo el bendecido fue salir huyendo de su casa por veintidós años (Megilá 17a; veinte de ellos con Labán, Bereshit 31:41). Entre la bendición y el fruto hay una tierra, una oscuridad y una cáscara que se rompe. Esa lectura del grano es una lectura de Jashmal.`,
+        texto: `La bendición no actúa como un regalo: actúa como una semilla. Itzjak dijo gam baruj yihyé —«además, bendito quedará» (Bereshit 27:33)— y lo primero que hizo el bendecido fue salir huyendo de su casa. El Talmud le cuenta veintidós años lejos de su padre, veinte de ellos con Labán (Megilá 17a; Bereshit 31:41). Entre la bendición y el fruto hay una tierra, una oscuridad y una cáscara que se rompe. Esa lectura del grano es una lectura de Jashmal.`,
       },
       {
         etiqueta: "El insight clave.",

@@ -1076,7 +1076,7 @@ export const MISTERIOS: Misterio[] = [
     titulo: "La bendición que tuvo que enterrarse",
     tituloFa: "",
     gancho:
-      "Yaakov recibió la bendición más grande de la Torá. Esa misma noche salió huyendo de su casa, y no volvió en veintidós años.",
+      "Yaakov recibió la bendición más grande de la Torá y tuvo que huir de su casa. Según el Talmud, estuvo treinta y seis años lejos de su padre, y se le cuentan veintidós.",
     ganchoFa: "",
     serie: "parasha",
     color: "#8b6a3a",
