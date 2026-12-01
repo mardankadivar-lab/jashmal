@@ -57,7 +57,7 @@ export const data: EstudioData = {
       p: `La Torá responde con una de sus historias más largas. Yosef sueña a los diecisiete años, y cuando el sueño termina de cumplirse tiene treinta y nueve. En medio hay veintidós años. Veintidós son también las letras del alfabeto hebreo, las letras con las que, según la tradición, fue creado el mundo.`,
     },
     {
-      p: `Que esos veintidós años se correspondan con las veintidós letras lo escribió un maestro de Safed. Que las veintidós letras sean veintidós canales por los que baja al mundo lo que viene de lo alto lo escribió un maestro de Cracovia. Que las letras son canales que pueden dañarse, y que entonces lo que baja se demora, lo enseñó un maestro jasídico. Juntar las tres cosas en una sola frase, y decir que la palabra pasó por veintidós canales, es lectura de Jashmal. También lo es su límite, que conviene poner en la puerta: la palabra no necesitó el pozo. El Zóhar habla de esos años como de una demora. Yosef llegará a ver en su historia un propósito de Dios, y aun así seguirá llamando mal a lo que le hicieron. Nada de lo que sigue convierte el daño en un requisito.`,
+      p: `Un maestro de Safed escribió que la Presencia fue a Egipto veintidós años antes del exilio, con la fuerza de las veintidós letras de la Torá, y que gobernó allí esos años por medio de Yosef. Que las veintidós letras sean veintidós canales por los que baja al mundo lo que viene de lo alto lo escribió un maestro de Cracovia. Que las letras son canales que pueden dañarse, y que entonces lo que baja se demora, lo enseñó un maestro jasídico. Juntar las tres cosas con los años del sueño, y decir que la palabra pasó por veintidós canales, es lectura de Jashmal. También lo es su límite, que conviene poner en la puerta: la palabra no necesitó el pozo. El Zóhar habla de esos años como de una demora. Yosef llegará a ver en su historia un propósito de Dios, y aun así seguirá llamando mal a lo que le hicieron. Nada de lo que sigue convierte el daño en un requisito.`,
     },
   ],
 
@@ -611,7 +611,7 @@ export const data: EstudioData = {
     items: [
       {
         etiqueta: "La idea principal.",
-        texto: `Entre el sueño de Yosef y su cumplimiento pasan veintidós años. El Talmud aprende de ellos cuánto puede esperarse un sueño bueno, y el Alshej pone los años de Yosef en Egipto frente a las veintidós letras de la Torá. El Megalé Amukot enseña que esas letras son veintidós canales, y el Arvei Najal, que cuando los canales se dañan el flujo se demora. De unir esas enseñanzas nace la lectura de Jashmal que da título a este estudio: la palabra pasó por veintidós canales.`,
+        texto: `Entre el sueño de Yosef y su cumplimiento pasan veintidós años. El Talmud aprende de ellos cuánto puede esperarse un sueño bueno, y el Alshej pone los años en que la Presencia gobernó en Egipto por medio de Yosef frente a las veintidós letras de la Torá. El Megalé Amukot enseña que esas letras son veintidós canales, y el Arvei Najal, que cuando los canales se dañan el flujo se demora. De unir esas enseñanzas nace la lectura de Jashmal que da título a este estudio: la palabra pasó por veintidós canales.`,
       },
       {
         etiqueta: "El insight clave.",
