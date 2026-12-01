@@ -1105,6 +1105,22 @@ export const MISTERIOS: Misterio[] = [
     orden: 16.996,
   },
   {
+    // Vayeshev (Gn 37:1–40:23), Shabat 25 de Kislev 5787 = 5 dic 2026. Sigue a
+    // Vayishlaj en el orden de lectura. tituloFa/ganchoFa vacíos: solo español,
+    // y tri() marca la traducción pendiente.
+    slug: "palabra-22-canales",
+    numero: "22",
+    he: "וַיֵּשֶׁב",
+    titulo: "La palabra que pasó por 22 canales para ser realizada",
+    tituloFa: "",
+    gancho:
+      "Yaakov le pidió a su hijo Yosef una sola cosa: «tráeme de vuelta palabra». La palabra tardó veintidós años en volver, y en hebreo hay veintidós letras para decirla. Esta es la historia de lo que la retuvo y de lo que la dejó pasar.",
+    ganchoFa: "",
+    serie: "parasha",
+    color: "#8b6a3a",
+    orden: 16.997,
+  },
+  {
     // Estudio propio de קָטֹנְתִּי, nacido del de Vayishlaj y encargado por
     // Mardan el 24-nov-2026: la pequeñez leída como MEDICIÓN de una conciencia
     // contra lo Infinito. Cierra el enlace {{study:katonti}} que el estudio
