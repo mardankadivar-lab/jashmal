@@ -25,7 +25,8 @@
     "metodo:check": "node scripts/check-metodo.mjs",
     "palabras:check": "node scripts/check-palabras.mjs",
     "rastro:check": "node scripts/check-rastro.mjs",
-    "filosofia:check": "node scripts/check-filosofia.mjs"
+    "filosofia:check": "node scripts/check-filosofia.mjs",
+    "puerta:check": "node scripts/check-puerta-midrash.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.100.1",

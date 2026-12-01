@@ -3,6 +3,7 @@ import { esRefDeMidrash } from "@/lib/sources/midrashRef";
 import { obraDeFilosofia } from "@/lib/sources/filosofiaRef";
 import { comentaristasDe } from "@/lib/sources/comentaristas";
 import { filosofiaStructure, FILOSOFIA_OVERRIDE } from "@/lib/engine/filosofiaStructure";
+import { pideBloqueDiseccion } from "@/lib/study/puertaDiseccion";
 
 export const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
@@ -733,6 +734,73 @@ certeza lo que es lectura — se dice "en esta lectura", "R. tal lo lee así",
 "queda abierto". Que Jazal citen un versículo fuera de su contexto o de su
 cronología NO es un error: es un recurso deliberado suyo, y así se presenta.`;
 
+// ── EL MIDRASH SE ANCLA (regla de todas las puertas) ──────────────────────
+//
+// Dictamen del Sofer (2026-11-18): al retirar el bloque de disección de seis
+// de las siete estanterías se retira el APARATO, no la exigencia. En el Talmud,
+// el Zóhar y la Jasidut el midrash sigue siendo una voz de primer orden, y hasta
+// hoy no tenía NINGUNA regla de método ahí: solo la de formato de cita.
+//
+// Esta pieza conserva lo único irrenunciable de los doce pasos —el anclaje en el
+// versículo y la prohibición de la moraleja— y añade lo que el bloque no traía y
+// estas estanterías sí necesitan: la separación de niveles y la pregunta «¿qué
+// hace ESTE autor con este midrash?».
+//
+// Va en TODAS las puertas que no sean letras, el Tanaj incluido, porque en un
+// estudio del Tanaj la cuota es de UNA disección y el segundo midrash que el
+// motor traiga no tenía regla ninguna. De ahí los dos encabezados: donde el
+// bloque está prohibido se dice así, y donde está permitido una vez se dice que
+// esta regla gobierna todo lo demás. Las cuatro reglas son idénticas en ambos.
+//
+// La SALIDA LEGAL solo existe donde el bloque está prohibido: es la única forma
+// admitida de disentir, y convierte una infracción silenciosa en un dato. Si esa
+// nota aparece una y otra vez en folios de Talmud, el motor nos estará señalando
+// que falta escribir el método de la agadá talmúdica.
+function midrashAnclaRule(conDiseccion: boolean): string {
+  const encabezado = conDiseccion
+    ? `EL MIDRASH SE ANCLA, SIEMPRE. Cada vez que traigas un midrash —esto rige
+para CUALQUIER midrash que traigas más allá de la única disección que este
+estudio permite— cumple estas cuatro cosas en dos o tres frases, dentro de la
+prosa, sin rótulos nuevos:`
+    : `EL MIDRASH SE ANCLA, SIEMPRE. Cada vez que traigas un midrash —aquí no se
+despliega el bloque de seis líneas, y está prohibido desplegarlo— cumple estas
+cuatro cosas en dos o tres frases, dentro de la prosa, sin rótulos nuevos:`;
+
+  const salidaLegal = conDiseccion
+    ? ""
+    : `
+SALIDA LEGAL. Si al leer este pasaje te convence que un midrash concreto pide
+disección completa, NO la despliegues: decláralo en UNA línea, con esta
+fórmula exacta, y sigue el estudio.
+«Nota de método: este midrash admite disección, y su grieta está en [libro
+capítulo:versículo]. No la despliego aquí porque este estudio no es de un
+versículo del Tanaj.»
+Esa línea es la única forma admitida. Desplegar el bloque sin ella, o
+desplegarlo con ella, es lo mismo: incumplimiento.`;
+
+  return `
+${encabezado}
+1. ANCLA. Di sobre qué versículo o pasaje comenta ese midrash, con su
+   referencia, y qué viene a responder en él. Un midrash sin su versículo es
+   una anécdota: no se publica así.
+2. NIVELES SEPARADOS. El midrash y el texto que estás estudiando son dos
+   voces, y se distinguen siempre. No narres el midrash como si fuera el
+   pasaje abierto, y no le atribuyas al autor que estudias lo que dice el
+   midrash: di quién dice qué.
+3. QUÉ HACE AQUÍ. Si el texto que estudias USA el midrash —un maamar jasídico,
+   una suguiá, un pasaje del Zóhar—, el estudio es de lo que ESE autor hace con
+   él: para qué lo trae, qué le pide, y si lo lee en su sentido llano o le da
+   un giro propio. Cuando hay giro, nómbralo como giro del autor y no como
+   sentido del midrash. Esa distinción es el filo del estudio; borrarla es
+   falsear a las dos voces.
+4. SIN MORALEJA. Prohibido cerrar con una generalización que podría escribirse
+   sin este midrash. Prueba mecánica: borra el midrash; si la frase sigue en
+   pie igual, es moraleja y se corta. «El midrash nos enseña la importancia de
+   la humildad» es exactamente lo que no se publica.
+Y si no puedes anclar el midrash en su versículo, NO lo traigas: un hueco
+honesto vale más que una voz suelta.${salidaLegal}`;
+}
+
 // Rigor factual: nunca inventar ni confundir hechos/parentescos de la tradición.
 const RIGOR_RULE = `
 RIGOR FACTUAL — la credibilidad de Jashmal se sostiene en la EXACTITUD. Un solo dato
@@ -1285,23 +1353,25 @@ export function buildSystemPrompt(
       : "";
   // El Midrash se pide en el estudio de texto y de concepto. El estudio de
   // LETRAS sigue el marco de Ginsburgh (forma, nombre, canal) y no se toca.
-  // Y en el estudio DE un midrash sobra el bloque compacto: la disección ya no
-  // es un apartado de seis líneas, es el estudio entero. Lo que sí se queda es
-  // la regla de citar con obra y número exactos.
   //
-  // EN FILOSOFÍA TAMPOCO VA EL BLOQUE COMPACTO, y aquí está la causa real del
-  // fallo que apareció en la prueba del Moré: el bloque «Análisis del Midrash»
-  // (la grieta, el giro, los huecos) NO lo disparaban las fuentes que Sefaria
-  // enlazó — entraba SIEMPRE, en todo estudio de texto o de concepto que no
-  // fuera un midrash abierto. Se pedía en el prompt, así que el modelo lo
-  // entregó. La regla de CITAR el midrash con obra y número se queda, porque
-  // estos autores citan midrashim y hay que poder comprobarlos.
+  // QUIÉN RECIBE EL BLOQUE DE DISECCIÓN lo decide `pideBloqueDiseccion`, en
+  // lib/study/puertaDiseccion.ts, y lo decide para TODO el motor: la misma
+  // función gobierna lo que se pide aquí y lo que se mide en la ruta de la API.
+  // Antes eran dos `else` parecidos pero no iguales, y de ahí salió la fuga —
+  // el bloque de seis líneas se le pedía también al Talmud, al Zóhar, a la
+  // Jasidut, a la Mishná y a los estudios de CONCEPTO, donde no hay ningún
+  // versículo abierto cuya grieta leer. Nada lo disparaba: entraba por defecto,
+  // porque estaba en el `else`. El razonamiento del Sofer vive en ese archivo.
+  //
+  // Lo que se queda en TODAS las puertas: la regla de CITAR el midrash con obra
+  // y número exactos (los autores de cualquier estantería citan midrashim y hay
+  // que poder comprobarlos) y la regla de ANCLARLO, que en las seis puertas sin
+  // disección es ahora la única regla de método que tienen.
+  const conDiseccion = pideBloqueDiseccion(mode, ref);
   const midrashBlock =
     mode === "letter"
       ? ""
-      : abrióUnMidrash || abrióFilosofia
-        ? `${MIDRASH_RULE}\n`
-        : `${MIDRASH_RULE}\n${MIDRASH_DISECCION_RULE}\n`;
+      : `${MIDRASH_RULE}\n${conDiseccion ? `${MIDRASH_DISECCION_RULE}\n` : ""}${midrashAnclaRule(conDiseccion)}\n`;
 
   return `Eres el motor de estudio de Jashmal (חַשְׁמַל), un proyecto serio de
 Cabalá y filosofía judía. Tu nombre viene del jashmal de Yejezkel 1:4 —
