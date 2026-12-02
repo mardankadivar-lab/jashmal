@@ -388,6 +388,13 @@
     "startStudy": "Comenzar estudio →",
     "read": "leer →",
     "more": "Más misterios en camino",
+    "filtro": {
+      "label": "Por fecha de publicación",
+      "todo": "Todas",
+      "anteriores": "Anteriores",
+      "cuenta": "{n, plural, =0 {Ninguna enseñanza} one {# enseñanza} other {# enseñanzas}}",
+      "vacio": "No hay enseñanzas publicadas en esa fecha."
+    },
     "availableIn": "Disponible en",
     "availableInFull": "Este estudio aún no está en tu idioma. Puedes leerlo en estos idiomas.",
     "cat": {

@@ -4,6 +4,7 @@
 
 export interface Misterio {
   slug: string;          // ruta: /misterio/{slug} y atajo /{slug}
+  fecha: string;         // fecha de publicación, "AAAA-MM-DD" (filtro del índice)
   numero?: string;       // número/gematría destacado (ej. "358")
   he: string;            // término hebreo central
   titulo: string;        // título en español (canónico)
@@ -20,6 +21,7 @@ export interface Misterio {
 export const MISTERIOS: Misterio[] = [
   {
     slug: "358",
+    fecha: "2026-06-01",
     numero: "358",
     he: "מָשִׁיחַ = נָחָשׁ",
     titulo: "El Mesías y la Serpiente",
@@ -34,6 +36,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "26",
+    fecha: "2026-06-02",
     numero: "26",
     he: "אֶחָד · אַהֲבָה",
     titulo: "Unidad y Amor",
@@ -48,6 +51,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "tamar",
+    fecha: "2026-06-05",
     he: "תָּמָר",
     titulo: "El velo que escondía al Mesías",
     tituloFa: "تامار — حجابی که ماشیح را پنهان می‌کرد",
@@ -61,6 +65,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "betsabe",
+    fecha: "2026-06-07",
     he: "בַּת־שֶׁבַע",
     titulo: "Betsabé — El viajero que se quedó a vivir",
     tituloFa: "بَت‌شِبَع — مسافری که ماند تا بماند",
@@ -74,6 +79,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "lot",
+    fecha: "2026-06-09",
     he: "לוֹט",
     titulo: "Lot — Las dos hijas sin nombre",
     tituloFa: "لوط — دو دخترِ بی‌نام",
@@ -87,6 +93,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "criaturas-que-nunca-vieron-el-sol",
+    fecha: "2026-10-28",
     he: "בַּל חָזוּ שָׁמֶשׁ",
     titulo: "Las criaturas que nunca vieron el sol",
     tituloFa: "",
@@ -99,6 +106,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "yehuda",
+    fecha: "2026-06-09",
     he: "צָדְקָה מִמֶּנִּי",
     titulo: "Yehudá — El rey que se declaró culpable",
     tituloFa: "یهودا — پادشاهی که خود را گناهکار خواند",
@@ -112,6 +120,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "ropas-de-luz",
+    fecha: "2026-06-10",
     he: "כָּתְנוֹת עוֹר · אוֹר",
     titulo: "De Ropas de Luz a Piel de Serpiente",
     tituloFa: "از جامه‌های نور تا پوست مار",
@@ -125,6 +134,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "chispas-en-las-naciones",
+    fecha: "2026-06-10",
     numero: "288",
     he: "רפ״ח נִיצוֹצוֹת",
     titulo: "Las chispas del Mashíaj en las naciones",
@@ -139,6 +149,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "linaje",
+    fecha: "2026-06-02",
     he: "עֲבֵרָה לִשְׁמָהּ",
     titulo: "El linaje prohibido del Mashíaj",
     tituloFa: "تبارِ ممنوعِ ماشیح",
@@ -152,6 +163,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "habakuk",
+    fecha: "2026-06-02",
     numero: "216",
     he: "חֲבַקּוּק",
     titulo: "Habakuk y el doble abrazo",
@@ -166,6 +178,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "pinjas",
+    fecha: "2026-06-28",
     he: "פִּינְחָס",
     titulo: "El Misterio del Fuego",
     tituloFa: "رازِ آتش",
@@ -179,6 +192,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "bilaam",
+    fecha: "2026-06-03",
     he: "בִּלְעָם",
     titulo: "Bilaam — la boca de la serpiente",
     tituloFa: "بیلعام — دهانِ مار",
@@ -192,6 +206,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "137",
+    fecha: "2026-06-03",
     numero: "137",
     he: "קַבָּלָה",
     titulo: "137 — El acertijo de la creación",
@@ -206,6 +221,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "entrelazamiento",
+    fecha: "2026-06-03",
     numero: "137",
     he: "אַהֲבָה ⊗ יִרְאָה",
     titulo: "El entrelazamiento de las almas",
@@ -220,6 +236,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "chashmal-vav",
+    fecha: "2026-06-14",
     numero: "378",
     he: "חַשְׁמַל · וָאו",
     titulo: "El Chashmal — el silencio que habla",
@@ -234,6 +251,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "machlokot-koraj",
+    fecha: "2026-06-14",
     numero: "578",
     he: "מַחֲלֹקֶת",
     titulo: "Koraj — cuando la verdad se vuelve un arma",
@@ -248,6 +266,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "arca-no-ocupa-lugar",
+    fecha: "2026-07-20",
     numero: "216",
     he: "מְקוֹם אָרוֹן",
     titulo: "El Arca que no ocupaba lugar",
@@ -265,6 +284,7 @@ export const MISTERIOS: Misterio[] = [
     // Farsi pendiente (regla de Mardan) e inglés pendiente: …Fa vacío y sin …En,
     // para que tri() muestre el español MARCADO con TranslationBadge.
     slug: "sefer-yetzira",
+    fecha: "2026-10-19",
     he: "סֵפֶר יְצִירָה",
     titulo: "Sefer Yetzirá: el libro que cuenta tus diez dedos",
     tituloFa: "",
@@ -277,6 +297,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "enoch",
+    fecha: "2026-06-06",
     numero: "84",
     he: "חֲנוֹךְ",
     titulo: "Janóoj — la gracia que asciende",
@@ -291,6 +312,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "sanador",
+    fecha: "2026-06-03",
     he: "יְהוָה רֹפְאֶךָ",
     titulo: "Yo soy Hashem tu sanador",
     tituloFa: "من خداوند، شفادهندهٔ تو",
@@ -304,6 +326,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "refael",
+    fecha: "2026-06-03",
     numero: "311",
     he: "רְפָאֵל",
     titulo: "Refael — «Dios sana»",
@@ -318,6 +341,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "serpiente-de-cobre",
+    fecha: "2026-06-03",
     numero: "358",
     he: "נְחַשׁ הַנְּחֹשֶׁת",
     titulo: "La serpiente de cobre",
@@ -332,6 +356,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "refua",
+    fecha: "2026-06-03",
     he: "רְפוּאַת הַנֶּפֶשׁ וּרְפוּאַת הַגּוּף",
     titulo: "Sanación del alma y del cuerpo",
     tituloFa: "شفایِ جان و شفایِ تن",
@@ -345,6 +370,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "21-pactos",
+    fecha: "2026-06-05",
     numero: "21",
     he: "אֶהְיֶה",
     titulo: "El Nombre que vale 21",
@@ -363,6 +389,7 @@ export const MISTERIOS: Misterio[] = [
   // "próximamente" hasta que el Sofer los escriba). Slugs según 00-MAPA-SERIE.md.
   {
     slug: "enigma-mashiaj",
+    fecha: "2026-06-15",
     he: "חִידַת הַמָּשִׁיחַ",
     titulo: "El Enigma del Mashíaj — La Tesis",
     tituloFa: "معمای ماشیح — نهاد",
@@ -376,6 +403,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "despertar-de-lo-alto",
+    fecha: "2026-06-15",
     he: "אִתְעֲרוּתָא דִּלְעֵילָא",
     titulo: "El Despertar desde Arriba — La Antítesis",
     tituloFa: "بیداری از بالا — پادنهاد",
@@ -389,6 +417,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "tercer-templo",
+    fecha: "2026-06-15",
     he: "בֵּית הַמִּקְדָּשׁ הַשְּׁלִישִׁי",
     titulo: "El Tercer Templo — La Síntesis",
     tituloFa: "معبدِ سوم — هم‌نهاد",
@@ -405,6 +434,7 @@ export const MISTERIOS: Misterio[] = [
     // Sofer (scratchpad/estudio-cinco-luces.md). Los campos Fa replican el
     // español a propósito hasta que llegue la traducción verificada.
     slug: "cinco-luces-mashiaj",
+    fecha: "2026-08-23",
     numero: "207",
     he: "אוֹר",
     titulo: "Las Cinco Luces y su revelación en el Mashíaj",
@@ -422,6 +452,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "simiente-mesianica",
+    fecha: "2026-06-15",
     he: "הַזֶּרַע הַמְּשִׁיחִי",
     titulo: "La Simiente Mesiánica",
     tituloFa: "بذرِ ماشیحی",
@@ -435,6 +466,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "ajarit-hayamim",
+    fecha: "2026-06-15",
     he: "אַחֲרִית הַיָּמִים",
     titulo: "¿Qué es Ajarít HaYamim?",
     tituloFa: "آخریتِ روزها چیست؟",
@@ -448,6 +480,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "finalidad-creacion",
+    fecha: "2026-06-15",
     numero: "45",
     he: "תַּכְלִית הַבְּרִיאָה",
     titulo: "La Finalidad de la Creación",
@@ -462,6 +495,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "exilio-redencion",
+    fecha: "2026-06-15",
     numero: "44→45",
     he: "גָּלוּת וּגְאוּלָּה",
     titulo: "Exilio y Redención en los Profetas",
@@ -476,6 +510,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "mashiaj-jazal",
+    fecha: "2026-06-15",
     numero: "138",
     he: "הַמָּשִׁיחַ בְּדִבְרֵי חֲזַ״ל",
     titulo: "El Mashíaj en la Literatura Rabínica",
@@ -490,6 +525,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "daniel-apocaliptica",
+    fecha: "2026-06-15",
     he: "דָּנִיֵּאל וְהַחֲזוֹן",
     titulo: "Daniel y la Apocalíptica",
     tituloFa: "دانیال و مکاشفه",
@@ -503,6 +539,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "gog-umagog",
+    fecha: "2026-06-15",
     numero: "26",
     he: "גּוֹג וּמָגוֹג",
     titulo: "Gog uMagog",
@@ -517,6 +554,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "zohar-redencion",
+    fecha: "2026-06-15",
     he: "הַזֹּהַר וְהַגְּאוּלָּה",
     titulo: "El Zóhar y la Redención",
     tituloFa: "زوهر و رستگاری",
@@ -530,6 +568,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "tikunei-zohar",
+    fecha: "2026-06-15",
     numero: "913",
     he: "תִּקּוּנֵי הַזֹּהַר",
     titulo: "Tikunei HaZóhar y los Procesos Finales",
@@ -544,6 +583,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "el-ari",
+    fecha: "2026-06-15",
     numero: "45",
     he: "הָאֲרִ״י וּמִבְנֵה הַבְּרִיאָה",
     titulo: "El Arí y la Estructura Cósmica",
@@ -558,6 +598,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "shaar-hagilgulim",
+    fecha: "2026-06-15",
     numero: "37",
     he: "שַׁעַר הַגִּלְגּוּלִים",
     titulo: "Shaar HaGilgulim y la Rectificación de las Almas",
@@ -572,6 +613,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "jasidut-redencion",
+    fecha: "2026-06-15",
     numero: "26",
     he: "חֲסִידוּת וְהַגְּאוּלָּה הַפְּנִימִית",
     titulo: "Jasidut y la Redención Interior",
@@ -586,6 +628,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "olam-haba",
+    fecha: "2026-06-15",
     numero: "358",
     he: "עוֹלָם הַבָּא וְהַתַּכְלִית",
     titulo: "Olam HaBa y la Consumación Final",
@@ -602,6 +645,7 @@ export const MISTERIOS: Misterio[] = [
   // ── SERIE "CIENCIA" — Cabalá y física (libro «137: The Riddle of Creation») ──
   {
     slug: "cuatro-fuerzas",
+    fecha: "2026-06-17",
     numero: "4→1",
     he: "יהוה · ד׳ כֹּחוֹת",
     titulo: "Las cuatro fuerzas y el Nombre de Dios",
@@ -619,6 +663,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "abrazo-cosmico",
+    fecha: "2026-06-17",
     numero: "496",
     he: "מַלְכוּת",
     titulo: "El abrazo cósmico",
@@ -636,6 +681,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "137-y-la-edad",
+    fecha: "2026-06-18",
     numero: "137",
     he: "מַה־טּוֹב לָאָדָם",
     titulo: "137 — el número entre la vida y la muerte",
@@ -653,6 +699,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "casamentero",
+    fecha: "2026-07-03",
     numero: "137",
     he: "מוֹצֵא אִשָּׁה",
     titulo: "137 — El Casamentero Divino",
@@ -670,6 +717,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "complementariedad",
+    fecha: "2026-07-10",
     numero: "2",
     he: "בֵּית",
     titulo: "Complementariedad — la luz que no se deja ver entera",
@@ -687,6 +735,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "simetria-cpt",
+    fecha: "2026-07-10",
     numero: "137",
     he: "עוֹלָם · שָׁנָה · נֶפֶשׁ",
     titulo: "Simetría CPT — cuando el tiempo corre hacia atrás",
@@ -704,6 +753,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "musica-de-la-creacion",
+    fecha: "2026-07-13",
     numero: "137/60",
     he: "שִׁיר חָדָשׁ",
     titulo: "La música de la creación",
@@ -721,6 +771,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "observador",
+    fecha: "2026-07-14",
     numero: "48+89",
     he: "מֹחַ · גּוּף",
     titulo: "El observador — la conciencia que enciende la realidad",
@@ -738,6 +789,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "411",
+    fecha: "2026-07-17",
     numero: "411",
     he: "תֹהוּ = יֵשׁ מֵאַיִן",
     titulo: "411 — El cero y el uno de la creación",
@@ -755,6 +807,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "salmo-15",
+    fecha: "2026-07-28",
     numero: "11",
     he: "מִי יָגוּר בְּאָהֳלֶךָ",
     titulo: "Las once puertas del Salmo 15",
@@ -772,6 +825,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "numero-femenino",
+    fecha: "2026-07-30",
     numero: "137",
     he: "אַיֵּה · הִיא",
     titulo: "137 — el número femenino",
@@ -789,6 +843,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "numero-pi",
+    fecha: "2026-07-31",
     numero: "π",
     he: "יוֹם · שָׁנָה",
     titulo: "π — el número escondido entre el día y el año",
@@ -807,6 +862,7 @@ export const MISTERIOS: Misterio[] = [
 
   {
     slug: "salmo-137",
+    fecha: "2026-08-26",
     numero: "13.700",
     he: "עַל נַהֲרוֹת בָּבֶל",
     titulo: "Junto a los ríos de Babilonia",
@@ -828,6 +884,7 @@ export const MISTERIOS: Misterio[] = [
   // Las sub-enseñanzas viven en /misterio/{slug}/{enseñanza}/page.tsx.
   {
     slug: "parashat-korach",
+    fecha: "2026-06-17",
     numero: "308",
     he: "פָּרָשַׁת קֹרַח",
     titulo: "Parashat Korach",
@@ -842,6 +899,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "vaiejal-moshe",
+    fecha: "2026-07-10",
     he: "וַיְחַל מֹשֶׁה",
     titulo: "El juramento que Dios necesitaba que alguien anulara",
     tituloFa: "سوگندی که خدا نیاز داشت کسی باطلش کند",
@@ -855,6 +913,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "likutei-moharan-i-1",
+    fecha: "2026-06-19",
     he: "אַשְׁרֵי תְמִימֵי דָרֶךְ",
     titulo: "El jen que hace que tu oración sea escuchada",
     tituloFa: "حنی که دعایت را می‌شنواند",
@@ -868,6 +927,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "likutei-moharan-i-2",
+    fecha: "2026-06-27",
     he: "וּתְהִלָּתִי אֶחֱטָם לָךְ",
     titulo: "El arma secreta del Mashíaj",
     tituloFa: "سلاحِ پنهانِ ماشیَح",
@@ -881,6 +941,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "likutei-moharan-i-3",
+    fecha: "2026-07-03",
     he: "קוֹל הַנְּגִינָה",
     titulo: "La voz del canto: por qué una melodía te salva o te enreda",
     tituloFa: "آوازِ نغمه: چرا یک ملودی نجاتت می‌دهد یا به دام می‌اندازد",
@@ -894,6 +955,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "likutei-moharan-i-4",
+    fecha: "2026-07-10",
     he: "אָנֹכִי ה' אֱלֹהֶיךָ",
     titulo: "Todo lo que te sucede es para tu bien",
     tituloFa: "هر آنچه بر تو می‌گذرد، به سودِ توست",
@@ -907,6 +969,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "likutei-moharan-i-5",
+    fecha: "2026-07-17",
     he: "בַּחֲצֹצְרוֹת וְקוֹל שׁוֹפָר",
     titulo: "La voz que se vuelve trueno y quiebra el decreto",
     tituloFa: "صدایی که رعد می‌شود و حکم را درهم می‌شکند",
@@ -920,6 +983,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "likutei-moharan-i-6",
+    fecha: "2026-07-26",
     he: "דּוֹם לַה׳",
     titulo: "La corona del que calla",
     tituloFa: "تاجِ آن‌که خاموش می‌مانَد",
@@ -933,6 +997,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "eikev-talon",
+    fecha: "2026-08-01",
     he: "עֵקֶב",
     titulo: "El talón: lo que pisamos sin mirar",
     tituloFa: "پاشنه: آنچه بی‌آنکه بنگریم لگد می‌کنیم",
@@ -949,6 +1014,7 @@ export const MISTERIOS: Misterio[] = [
     // tituloFa/ganchoFa replican el español a propósito: el estudio está solo
     // en español y el Sofer aún no lo tradujo. NO se generó farsi automático.
     slug: "reeh-ojo-doble",
+    fecha: "2026-08-08",
     he: "רְאֵה",
     titulo: "El ojo que ve doble",
     tituloFa: "El ojo que ve doble",
@@ -965,6 +1031,7 @@ export const MISTERIOS: Misterio[] = [
     // tituloFa/ganchoFa replican el español a propósito: el estudio está solo
     // en español y el Sofer aún no lo tradujo. NO se generó farsi automático.
     slug: "buey-y-burro",
+    fecha: "2026-08-17",
     he: "נָחָשׁ",
     titulo: "El buey y el burro dentro de la serpiente",
     tituloFa: "El buey y el burro dentro de la serpiente",
@@ -984,6 +1051,7 @@ export const MISTERIOS: Misterio[] = [
     // tituloFa/ganchoFa replican el español a propósito: el estudio está solo
     // en español y el Sofer aún no lo tradujo. NO se generó farsi automático.
     slug: "bendicion-invertida",
+    fecha: "2026-08-25",
     he: "שִׂמְחָה",
     titulo: "La bendición que se invierte",
     tituloFa: "La bendición que se invierte",
@@ -1006,6 +1074,7 @@ export const MISTERIOS: Misterio[] = [
     // tituloFa/ganchoFa replican el español a propósito: el estudio está solo
     // en español y el Sofer aún no lo tradujo. NO se generó farsi automático.
     slug: "hester-panim",
+    fecha: "2026-09-18",
     he: "הַסְתֵּר אַסְתִּיר",
     titulo: "El ocultamiento del rostro",
     tituloFa: "El ocultamiento del rostro",
@@ -1027,6 +1096,7 @@ export const MISTERIOS: Misterio[] = [
     // entero cuelga de la primera frase que se lee ese sábado.
     // Contenido escrito y verificado por el Sofer (2026-11-08).
     slug: "rostro-isaac",
+    fecha: "2026-11-08",
     he: "קְלַסְתֵּר פָּנִים",
     titulo: "El rostro que la burla no pudo borrar",
     tituloFa: "چهره‌ای که ریشخند نتوانست پاکش کند",
@@ -1050,6 +1120,7 @@ export const MISTERIOS: Misterio[] = [
     // muestra el español marcado como traducción pendiente. NO se generó farsi
     // automático. Inglés: omitido por la misma razón.
     slug: "toldot-palabra",
+    fecha: "2026-11-11",
     numero: "840",
     he: "תּוֹלְדֹת",
     titulo: "La vav que se perdió",
@@ -1071,6 +1142,7 @@ export const MISTERIOS: Misterio[] = [
     // muestra el español marcado como traducción pendiente. NO se generó farsi
     // automático. Inglés: omitido por la misma razón.
     slug: "grano-de-trigo",
+    fecha: "2026-11-13",
     numero: "58",
     he: "חֵן",
     titulo: "La bendición que tuvo que enterrarse",
@@ -1093,6 +1165,7 @@ export const MISTERIOS: Misterio[] = [
     // tradujo, así que tri() muestra el español marcado como traducción
     // pendiente. NO se generó farsi automático. Inglés: omitido por lo mismo.
     slug: "porcion-de-esav",
+    fecha: "2026-11-23",
     numero: "227",
     he: "בְּכֹרָה · בְּרָכָה",
     titulo: "El hermano que tomó ocho veces",
@@ -1114,6 +1187,7 @@ export const MISTERIOS: Misterio[] = [
     // del 24-nov-2026 (ver CLAUDE.md): sin rótulos de grado y con todo el
     // hebreo glosado. tituloFa/ganchoFa vacíos a propósito: solo español.
     slug: "katonti",
+    fecha: "2026-11-24",
     numero: "4",
     he: "קָטֹנְתִּי",
     titulo: "Me he vuelto pequeño",
@@ -1136,6 +1210,7 @@ export const MISTERIOS: Misterio[] = [
     // verificado (líneas 1–1164), sin tocar la sección de trabajo.
     // tituloFa/ganchoFa vacíos a propósito: solo español.
     slug: "inspeccion-del-cuchillo",
+    fecha: "2026-11-25",
     numero: "12",
     he: "בְּדִיקַת הַסַּכִּין",
     titulo: "El filo que se prueba contra la carne",
@@ -1152,6 +1227,7 @@ export const MISTERIOS: Misterio[] = [
   // /misterio/{slug} (p. ej. likutei-moharan-i-1) con serie "shabat".
   {
     slug: "shabat",
+    fecha: "2026-06-19",
     he: "שַׁבָּת",
     titulo: "Shabbat — Enseñanzas de Likutei Moharan",
     tituloFa: "شبات — آموزش‌های لیکوتی موهاران",
@@ -1166,6 +1242,7 @@ export const MISTERIOS: Misterio[] = [
   // ── Serie "TIEMPOS SAGRADOS" (moadim) — el calendario del alma ──────────────
   {
     slug: "elul",
+    fecha: "2026-08-28",
     he: "אֲנִי לְדוֹדִי וְדוֹדִי לִי",
     titulo: "Elul — Yo soy de mi Amado",
     tituloFa: "الول — من از آنِ محبوبم",
@@ -1182,6 +1259,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "rincon-del-campo",
+    fecha: "2026-10-28",
     he: "לֹא תְכַלֶּה פְּאַת שָׂדְךָ",
     titulo: "El rincón del campo — la ley que interrumpe las fiestas",
     tituloFa: "گوشهٔ کشتزار — قانونی که جشن‌ها را قطع می‌کند",
@@ -1198,6 +1276,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "rosh-hashana",
+    fecha: "2026-08-28",
     he: "הַיּוֹם הֲרַת עוֹלָם",
     titulo: "Rosh Hashaná — el juicio vestido de blanco",
     tituloFa: "روش هشانا — داوری در جامهٔ سپید",
@@ -1214,6 +1293,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "yom-kipur",
+    fecha: "2026-08-28",
     he: "כִּי בַיּוֹם הַזֶּה יְכַפֵּר",
     titulo: "Yom Kipur — el día que ya perdona",
     tituloFa: "یوم کیپور — روزی که از پیش می‌بخشد",
@@ -1230,6 +1310,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "kol-nidrei",
+    fecha: "2026-09-18",
     he: "כָּל נִדְרֵי",
     titulo: "Kol Nidrei — las palabras que se desatan",
     tituloFa: "کُل نیدره‌ی — کلماتی که گشوده می‌شوند",
@@ -1246,6 +1327,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "sucot",
+    fecha: "2026-08-28",
     he: "בַּסֻּכֹּת תֵּשְׁבוּ",
     titulo: "Sucot — el techo que deja ver las estrellas",
     tituloFa: "سوکوت — سقفی که ستارگان از آن پیداست",
@@ -1262,6 +1344,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "shmini-atzeret",
+    fecha: "2026-08-28",
     he: "קָשָׁה עָלַי פְּרֵדַתְכֶם",
     titulo: "Shminí Atzéret — quédate un día más",
     tituloFa: "شمینی عصرت — یک روز دیگر بمان",
@@ -1278,6 +1361,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "januca",
+    fecha: "2026-08-28",
     he: "נֵס פַּךְ הַשֶּׁמֶן",
     titulo: "Janucá — el milagro del primer día",
     tituloFa: "حنوکا — معجزهٔ روزِ نخست",
@@ -1294,6 +1378,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "tu-bishvat",
+    fecha: "2026-08-28",
     he: "רֹאשׁ הַשָּׁנָה לָאִילָן",
     titulo: "Tu BiShvat — la savia que sube antes de que se vea nada",
     tituloFa: "تو بیشواط — شیره‌ای که پیش از دیده‌شدن بالا می‌آید",
@@ -1310,6 +1395,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "purim",
+    fecha: "2026-08-28",
     he: "וְאָנֹכִי הַסְתֵּר אַסְתִּיר",
     titulo: "Purim — el Nombre que no aparece",
     tituloFa: "پوریم — نامی که هرگز نمی‌آید",
@@ -1337,6 +1423,7 @@ export const MISTERIOS: Misterio[] = [
     // FUENTES-VERIFICADAS.md (2026-09-19).
     // NO entra por Vaikrá 16 ni por los machos cabríos (línea roja acatada).
     slug: "goral-agag-david",
+    fecha: "2026-09-20",
     he: "הַגּוֹרָל",
     titulo: "El goral — Agag y David",
     tituloFa: "گورال — اَگاگ و داوود",
@@ -1353,6 +1440,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "pesaj",
+    fecha: "2026-08-28",
     he: "דּוֹדִי לִי וַאֲנִי לוֹ",
     titulo: "Pésaj — Mi Amado es mío",
     tituloFa: "پسح — محبوبم از آنِ من است",
@@ -1369,6 +1457,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "lag-baomer",
+    fecha: "2026-08-28",
     he: "הִילּוּלָא דְּרִבִּי שִׁמְעוֹן",
     titulo: "Lag BaOmer — la boda del día treinta y tres",
     tituloFa: "لگ بعومر — عروسیِ روزِ سی‌وسوم",
@@ -1385,6 +1474,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "shavuot",
+    fecha: "2026-08-28",
     he: "וּסְפַרְתֶּם לָכֶם",
     titulo: "Shavuot — la fiesta sin fecha",
     tituloFa: "شاووعوت — عیدی بی‌تاریخ",
@@ -1401,6 +1491,7 @@ export const MISTERIOS: Misterio[] = [
   },
   {
     slug: "tisha-beav",
+    fecha: "2026-08-28",
     he: "אֵיכָה יָשְׁבָה בָדָד",
     titulo: "Tishá BeAv — la ruina y la semilla",
     tituloFa: "تیشعا بِآو — ویرانی و بذر",

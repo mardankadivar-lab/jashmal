@@ -388,6 +388,13 @@
     "startStudy": "Begin study →",
     "read": "read →",
     "more": "More mysteries coming",
+    "filtro": {
+      "label": "By publication date",
+      "todo": "All",
+      "anteriores": "Earlier",
+      "cuenta": "{n, plural, =0 {No teachings} one {# teaching} other {# teachings}}",
+      "vacio": "No teachings were published on that date."
+    },
     "availableIn": "Available in",
     "availableInFull": "This study isn't in your language yet. You can read it in these languages.",
     "cat": {
