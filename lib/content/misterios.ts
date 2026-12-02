@@ -1121,6 +1121,23 @@ export const MISTERIOS: Misterio[] = [
     orden: 16.997,
   },
   {
+    // Vayeshev (Gn 37:1–40:23), Shabat 25 de Kislev 5787 = 5 dic 2026. Segundo
+    // estudio de la parashá: va justo después de palabra-22-canales. El 318 es
+    // la cuenta de וישב y de אליעזר. tituloFa/ganchoFa vacíos: solo español,
+    // y tri() marca la traducción pendiente.
+    slug: "pena-y-rescate",
+    numero: "318",
+    he: "וישב",
+    titulo: "La palabra que guarda una pena y un rescate",
+    tituloFa: "",
+    gancho:
+      "La parashá empieza con «se asentó Yaakov». En el rollo, que no lleva vocales, las cuatro letras de «se asentó» también pueden decir «volvió» y «hizo volver». Están en la casa de Yaakov, en el regreso de Reuven al pozo y en el versículo del rescate de Lot.",
+    ganchoFa: "",
+    serie: "parasha",
+    color: "#8b6a3a",
+    orden: 16.998,
+  },
+  {
     // Estudio propio de קָטֹנְתִּי, nacido del de Vayishlaj y encargado por
     // Mardan el 24-nov-2026: la pequeñez leída como MEDICIÓN de una conciencia
     // contra lo Infinito. Cierra el enlace {{study:katonti}} que el estudio
