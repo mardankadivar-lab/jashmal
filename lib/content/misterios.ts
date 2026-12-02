@@ -1182,6 +1182,7 @@ export const MISTERIOS: Misterio[] = [
     // Vayishlaj en el orden de lectura. tituloFa/ganchoFa vacíos: solo español,
     // y tri() marca la traducción pendiente.
     slug: "palabra-22-canales",
+    fecha: "2026-11-30",
     numero: "22",
     he: "וַיֵּשֶׁב",
     titulo: "La palabra que pasó por 22 canales para ser realizada",
@@ -1199,6 +1200,7 @@ export const MISTERIOS: Misterio[] = [
     // la cuenta de וישב y de אליעזר. tituloFa/ganchoFa vacíos: solo español,
     // y tri() marca la traducción pendiente.
     slug: "pena-y-rescate",
+    fecha: "2026-12-02",
     numero: "318",
     he: "וישב",
     titulo: "La palabra que guarda una pena y un rescate",
