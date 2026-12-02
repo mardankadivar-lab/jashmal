@@ -11,6 +11,8 @@ import {
 import { getEdgeData } from "@/lib/relations/edgeData";
 import { checkCitations } from "@/lib/sources/citationCheck";
 import { checkMidrashBlock } from "@/lib/study/midrashBlock";
+import { pideBloqueDiseccion, revisaDiseccionProhibida } from "@/lib/study/puertaDiseccion";
+import { disciplineFromRef } from "@/lib/sources/discipline";
 import { filtroSobres } from "@/lib/study/sinSobres";
 import { esRefDeMidrash } from "@/lib/sources/midrashRef";
 import { esRefDeFilosofia, obraDeFilosofia } from "@/lib/sources/filosofiaRef";
@@ -387,7 +389,9 @@ export async function POST(req: Request) {
               for (const h of comp.hallazgos) {
                 console.log(`[study] ${h.compuerta}: «${h.raw}» → ${h.detalle}`);
               }
-            } else {
+            } else if (pideBloqueDiseccion(mode, body.ref)) {
+              // LA ÚNICA PUERTA QUE PIDE EL BLOQUE: un texto del Tanaj. Aquí la
+              // medición es de CUMPLIMIENTO y un "no" es un fallo real.
               const bloque = checkMidrashBlock(full);
               console.log(
                 `[study] método=normal midrash diseccionado=${bloque.found ? "sí" : "no"}` +
@@ -396,6 +400,56 @@ export async function POST(req: Request) {
                       (bloque.problemas.length > 0 ? ` · ${bloque.problemas.join(" · ")}` : " · completo")
                     : "")
               );
+            } else {
+              // LAS PUERTAS DONDE EL BLOQUE ESTÁ PROHIBIDO (Talmud, Zóhar,
+              // Cabalá luriana, Jasidut, Mishná y los estudios de concepto).
+              // Aquí no se mide el cumplimiento, se vigila la infracción — y el
+              // silencio ES el cumplimiento, no un fallo.
+              //
+              // Esto había que corregirlo junto con el prompt: la rama vieja
+              // escribía «diseccionado=no» para estudios que están obedeciendo.
+              // Ese log existe para decidir si hay que apretarle la mano al
+              // motor, así que un «no» mal contado empujaba a apretar un prompt
+              // correctamente callado: la conclusión contraria a la verdadera.
+              //
+              // No marca nada en la prosa, a propósito. La marca es para la
+              // FALSEDAD, que daña al lector; un bloque de disección en un
+              // estudio de Talmud es un error de MÉTODO y su contenido puede ser
+              // enteramente cierto. Marcarlo diría «desconfía de esto» sobre algo
+              // de lo que no hay que desconfiar. La mitad peligrosa —atribuirle a
+              // Bereshit Rabá una lectura que es del Zóhar— ya la caza
+              // checkCitations, que sí marca. (En filosofía el bloque SÍ se marca,
+              // por C-4, y por un motivo distinto: allí introduce un marco
+              // místico en un autor que no lo autoriza.)
+              const d = revisaDiseccionProhibida(full);
+              const puerta = disciplineFromRef(body.ref ?? "") ?? mode;
+              if (d.veredicto === "incumplimiento") {
+                console.log(
+                  `[study] método=normal · INCUMPLIMIENTO: bloque de disección en una puerta ` +
+                    `donde está prohibido (${puerta})` +
+                    (d.cabecera ? " · con cabecera" : " · sin cabecera, solo las líneas") +
+                    (d.rotuloViejo ? " · y con el rótulo coloquial viejo" : "") +
+                    ` · etiquetas=${d.etiquetas.join(",")}`
+                );
+              } else if (d.veredicto === "sospecha") {
+                console.log(
+                  `[study] método=normal · sospecha (no cuenta como incumplimiento): dos ` +
+                    `etiquetas del bloque sin cabecera (${puerta}) · ${d.etiquetas.join(",")}`
+                );
+              } else {
+                console.log(
+                  `[study] método=normal · bloque de disección no solicitado (por diseño) · ${puerta}`
+                );
+              }
+              // La salida legal no es infracción: es el dato que pedimos. Tiene su
+              // propia línea porque es la que dirá si hay que escribir el método
+              // de la agadá talmúdica, que es lo único que estas puertas pierden.
+              if (d.salidaLegal) {
+                console.log(
+                  `[study] método=normal · salida legal declarada: el motor dice que este ` +
+                    `midrash pide disección y no la despliega (${puerta})`
+                );
+              }
             }
             if (marks.length > 0) {
               controller.enqueue(encoder.encode("\x02" + JSON.stringify({ marks })));

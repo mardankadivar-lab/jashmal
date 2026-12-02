@@ -5,8 +5,12 @@
  * ─────────────────────────────────────────────────────────────────────────
  *  Hay dos maneras de leer un midrash y el sitio hace las dos:
  *
- *   · Dentro de un estudio de parashá, el midrash es una voz más, y le basta
- *     el bloque compacto de «Análisis del Midrash» — seis líneas rotuladas.
+ *   · Dentro de un estudio del TANAJ, el midrash es una voz más, y le basta el
+ *     bloque compacto de «Análisis del Midrash» — seis líneas rotuladas. Solo
+ *     ahí: el bloque arranca leyendo la grieta de *el* versículo, y en un folio
+ *     del Talmud, en el Zóhar o en un estudio de concepto no hay tal versículo.
+ *     Quién lo recibe lo decide lib/study/puertaDiseccion.ts y lo vigila
+ *     `npm run puerta:check`.
  *   · Abierto por su propia puerta, desde la estantería Midrash, el midrash es
  *     el objeto del estudio, y entonces el método es otro: ocho secciones,
  *     mashal y nimshal, los huecos del emparejamiento y la discusión rabínica
@@ -85,18 +89,39 @@ for (const ref of ["Bereshit Rabbah 39:1", "Midrash Tanchuma, Lech Lecha 3", "Si
 }
 
 // ── 2. El lector lee una parashá: método normal ───────────────────────────
+//
+// CORREGIDO 2026-11-18. Este banco exigía el bloque compacto en «Shabbat 31a»
+// (Talmud), «Zohar 1:15a» y el estudio de concepto (ref `undefined`). Eso NO
+// era una comprobación: era la fuga escrita como requisito. El bloque pide leer
+// la grieta de UN versículo, y en un folio, en el Zóhar o en un concepto no hay
+// *el* versículo — así que el modelo la fabricaba. Dictamen del Sofer: el bloque
+// entra solo en el Tanaj abierto como texto (lib/study/puertaDiseccion.ts).
+//
+// Aquí se comprueba lo que sigue siendo cierto para todas estas puertas —el
+// método de parashá— y quién lleva el bloque se comprueba puerta por puerta en
+// `npm run puerta:check`, que es su guardián propio.
 console.log("\n── LEER UNA PARASHÁ → MÉTODO NORMAL ──");
-for (const ref of ["Genesis 28:11", "Shabbat 31a", "Zohar 1:15a", undefined]) {
+for (const [ref, conBloque] of [
+  ["Genesis 28:11", true],
+  ["Shabbat 31a", false],
+  ["Zohar 1:15a", false],
+  [undefined, false],
+]) {
   const p = buildSystemPrompt("text", "es", false, ref);
   const problemas = [];
   if (p.includes(AMPLIADO)) problemas.push("se le coló el método ampliado");
   if (!p.includes(NORMAL)) problemas.push("perdió el método de parashá");
-  if (!p.includes(BLOQUE)) problemas.push("perdió el bloque compacto del midrash");
+  if (conBloque && !p.includes(BLOQUE)) problemas.push("perdió el bloque compacto del midrash");
+  if (!conBloque && p.includes(BLOQUE)) {
+    problemas.push("le entró el bloque compacto, y aquí no hay versículo cuya grieta leer");
+  }
   if (problemas.length > 0) {
     fallo(String(ref));
     for (const x of problemas) console.log(`      ${x}`);
   } else {
-    console.log(`  ✓ ${String(ref).padEnd(32)} método de parashá con su bloque compacto`);
+    console.log(
+      `  ✓ ${String(ref).padEnd(32)} método de parashá ${conBloque ? "con" : "sin"} bloque compacto`
+    );
   }
 }
 

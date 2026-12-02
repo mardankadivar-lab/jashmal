@@ -1148,7 +1148,7 @@ export const MISTERIOS: Misterio[] = [
     titulo: "La bendición que tuvo que enterrarse",
     tituloFa: "",
     gancho:
-      "Yaakov recibió la bendición más grande de la Torá. Esa misma noche salió huyendo de su casa, y no volvió en veintidós años.",
+      "Yaakov recibió la bendición más grande de la Torá y tuvo que huir de su casa. Según el Talmud, estuvo treinta y seis años lejos de su padre, y se le cuentan veintidós.",
     ganchoFa: "",
     serie: "parasha",
     color: "#8b6a3a",
@@ -1176,6 +1176,39 @@ export const MISTERIOS: Misterio[] = [
     serie: "parasha",
     color: "#8b6a3a",
     orden: 16.996,
+  },
+  {
+    // Vayeshev (Gn 37:1–40:23), Shabat 25 de Kislev 5787 = 5 dic 2026. Sigue a
+    // Vayishlaj en el orden de lectura. tituloFa/ganchoFa vacíos: solo español,
+    // y tri() marca la traducción pendiente.
+    slug: "palabra-22-canales",
+    numero: "22",
+    he: "וַיֵּשֶׁב",
+    titulo: "La palabra que pasó por 22 canales para ser realizada",
+    tituloFa: "",
+    gancho:
+      "Yaakov le pidió a su hijo Yosef una sola cosa: «tráeme de vuelta palabra». La palabra tardó veintidós años en volver, y en hebreo hay veintidós letras para decirla. Esta es la historia de lo que la retuvo y de lo que la dejó pasar.",
+    ganchoFa: "",
+    serie: "parasha",
+    color: "#8b6a3a",
+    orden: 16.997,
+  },
+  {
+    // Vayeshev (Gn 37:1–40:23), Shabat 25 de Kislev 5787 = 5 dic 2026. Segundo
+    // estudio de la parashá: va justo después de palabra-22-canales. El 318 es
+    // la cuenta de וישב y de אליעזר. tituloFa/ganchoFa vacíos: solo español,
+    // y tri() marca la traducción pendiente.
+    slug: "pena-y-rescate",
+    numero: "318",
+    he: "וישב",
+    titulo: "La palabra que guarda una pena y un rescate",
+    tituloFa: "",
+    gancho:
+      "La parashá empieza con «se asentó Yaakov». En el rollo, que no lleva vocales, las cuatro letras de «se asentó» también pueden decir «volvió» y «hizo volver». Están en la casa de Yaakov, en el regreso de Reuven al pozo y en el versículo del rescate de Lot.",
+    ganchoFa: "",
+    serie: "parasha",
+    color: "#8b6a3a",
+    orden: 16.998,
   },
   {
     // Estudio propio de קָטֹנְתִּי, nacido del de Vayishlaj y encargado por
