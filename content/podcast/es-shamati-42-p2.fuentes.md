@@ -1,0 +1,3 @@
+Shamatí 42, tramo final (traducción Bnei Baruch; «Lo escuché el 15 de Elul, 28 de agosto de 1942») · Rosh Hashaná 16a y 16b · Berajot 61b, con Rashi · Salmos 109:22 · Majzor de Rosh Hashaná, Amidá («Recuérdanos para la vida… por Ti, Dios viviente») · Vayikrá Rabá 29:6 · Éxodo 6:17 · Éxodo 24:7 · Mishná Berajot 9:5 · Berajot 60b · Salmos 101:1 · Deuteronomio 28:47 · Kedushat Leví, Likutim 106
+Los folios los pone el estudio, no Baal HaSulam: el apunte no da ninguna referencia.
+No verificada: «los codiciosos siempre están cruzados», que el apunte atribuye a los sabios, no se halló con esas palabras; su idea sí está en Kedushat Leví y en Kohelet Rabá 1:13.

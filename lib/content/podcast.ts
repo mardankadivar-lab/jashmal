@@ -793,6 +793,66 @@ export const PODCAST_EPISODES: PodcastEpisode[] = [
     durationSec: 1259,
     spotifyShowUrl: SPOTIFY_SHOW_ES,
   },
+  // Apuntes 41 a 43, grabados el 2-dic-2026 (voz de Martin, eleven_v4).
+  // Todavía NO están en Spotify: por eso ninguno lleva `spotifyEpisodeUrl`.
+  // El estudio ya se lee en el sitio, que es la regla. El 42 («¿Qué
+  // significan las siglas ELUL en el trabajo?») va en dos partes, como el 34
+  // y el 35; cada parte se entiende sola. Título y descripción salen tal cual
+  // de la ficha de Spotify de cada carpeta (título principal y versión
+  // corta); en el 42.2 el «(parte 2 de 2)» se igualó a «(2 de 2)», como el 37.
+  {
+    slug: "es-shamati-41",
+    locale: "es",
+    serie: "shamati",
+    season: 1,
+    episode: 41,
+    title:
+      "Cuanto más avanzas, menos fe sientes tener — Shamatí, Baal HaSulam",
+    description:
+      "El que cree que le sobra fe tiene poca. El que se examina siente que siempre le falta. Un apunte corto de Shamatí, dicho en Pésaj de 1945, leído entero y estudiado.",
+    durationSec: 947,
+    spotifyShowUrl: SPOTIFY_SHOW_ES,
+  },
+  {
+    slug: "es-shamati-42-p1",
+    locale: "es",
+    serie: "shamati",
+    season: 1,
+    episode: 42.1,
+    etiqueta: "42 · 1 de 2",
+    title: "Cuando el gracias no llega (1 de 2) — Shamatí, Baal HaSulam",
+    description:
+      "Si el gracias no llega y algo en ti se queja, ¿qué estabas cobrando? Parte 1 de 2 del apunte de Baal HaSulam sobre Elul: yo soy de mi amado va primero.",
+    durationSec: 1226,
+    spotifyShowUrl: SPOTIFY_SHOW_ES,
+  },
+  {
+    slug: "es-shamati-42-p2",
+    locale: "es",
+    serie: "shamati",
+    season: 1,
+    episode: 42.2,
+    etiqueta: "42 · 2 de 2",
+    title:
+      "«Si hubiera sabido, no lo habría elegido» (2 de 2) — Shamatí, Baal HaSulam",
+    description:
+      "Mientras hay luz, nadie sabe para quién trabaja. Baal HaSulam dice que para eso llega el negro: para que puedas ver. Parte 2 de 2.",
+    durationSec: 1309,
+    spotifyShowUrl: SPOTIFY_SHOW_ES,
+  },
+  {
+    slug: "es-shamati-43",
+    locale: "es",
+    serie: "shamati",
+    season: 1,
+    episode: 43,
+    title:
+      "A tu primo lo llamaron sin buscar, y tú llevas meses buscando — Shamatí, Baal HaSulam",
+    description:
+      "El que se sienta a esperar se muere de hambre. Y el que lo hace todo es el Creador. Baal HaSulam dice que las dos cosas son verdad, y explica en qué orden.",
+    durationSec: 1066,
+    spotifyShowUrl: SPOTIFY_SHOW_ES,
+  },
 
   // ── Tanya ───────────────────────────────────────────────────────────────
   {

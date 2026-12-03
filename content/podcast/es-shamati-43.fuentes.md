@@ -1,0 +1,2 @@
+Shamatí 43 (traducción Bnei Baruch; el apunte no lleva fecha) · Salmos 118:25 · Mishná Sucá 4:5 · Salmos 127:2 con Radak y 2 Samuel 12:25 · Salmos 128:2 · Berajot 35b · Deuteronomio 15:18 con Sifrí Devarim 123 · Nidá 69b-70b · Jagai 2:8 · Meguilá 6b
+Los folios los pone el estudio, no Baal HaSulam: el apunte cita un solo versículo, sin referencia. Leer «libra» como «dame trabajo» es una lectura de Sod, y el episodio lo dice. Ninguna gematría.
