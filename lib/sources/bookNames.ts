@@ -354,6 +354,26 @@ function longestSectionKey(cola: string): string | null {
   return null;
 }
 
+/**
+ * Traduce los nombres de sección registrados (parashot de Midrash Tanjumá,
+ * Mei HaShiloaj…) dentro de un tramo de referencia ya sin libro, p. ej.
+ * «Miketz 3:4» → «Mikets 3:4» / «مِقّتس 3:4». Lo que no está en el registro
+ * queda igual: no se inventa ninguna transliteración.
+ */
+export function localizedSectionsIn(tramo: string, locale: string): string {
+  if (locale === "en") return tramo;
+  return tramo
+    .split(/,\s*/)
+    .map((pieza) => {
+      const key = longestSectionKey(pieza);
+      if (!key) return pieza;
+      const n = PARASHA_NAMES[key];
+      const name = locale === "fa" ? n.fa : n.es;
+      return name ? `${name}${pieza.slice(key.length)}` : pieza;
+    })
+    .join(", ");
+}
+
 /** Traduce el nombre de sección que va tras la coma del ref. */
 function localizedSection(name: string, locale: string): string {
   const fa = locale === "fa";

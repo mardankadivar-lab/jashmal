@@ -98,6 +98,34 @@
     "meditation": "Silencia, antes de hablar. Primero escucha el texto; luego deja que hable en ti.",
     "parashaButton": "Parashá de la semana",
     "parashaDays": "Por día",
+    "parashaHaftara": "Haftará",
+    "parashaHaftaraSpecial": "Haftará especial de este Shabat",
+    "parashaHaftaraRegular": "Haftará regular de {name}",
+    "parashaCustom": {
+      "ashkenazi": "asquenazí",
+      "sephardi": "sefardí"
+    },
+    "parashaSpecialDay": {
+      "roshJodesh": "Rosh Jódesh",
+      "majarJodesh": "víspera de Rosh Jódesh",
+      "shekalim": "Shabat Shekalim",
+      "zajor": "Shabat Zajor",
+      "para": "Shabat Pará",
+      "hajodesh": "Shabat HaJódesh",
+      "hagadol": "Shabat HaGadol",
+      "shuva": "Shabat Shuvá",
+      "januca": "Janucá",
+      "tresSemanas": "Las tres semanas"
+    },
+    "parashaConnections": "Conexiones",
+    "parashaConnectionsHint": "Se abre aquí al lado, sin perder tu lugar",
+    "parashaGroup": {
+      "mishna": "Mishná",
+      "comentaristas": "Comentaristas",
+      "mitzvot": "Libros de las mitzvot",
+      "musar": "Musar",
+      "filosofia": "Filosofía judía"
+    },
     "nextChapter": "Siguiente capítulo",
     "kabbalahMode": "Modo cabalístico",
     "sugText": "Texto",

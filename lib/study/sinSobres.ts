@@ -28,6 +28,8 @@ const SOBRES = [
   "</rastro_palabras>",
   "<fuentes>",
   "</fuentes>",
+  "<parasha>",
+  "</parasha>",
 ];
 
 const MAS_LARGO = Math.max(...SOBRES.map((s) => s.length));

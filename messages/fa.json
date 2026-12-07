@@ -98,6 +98,34 @@
     "meditation": "خاموش شو، پیش از سخن. نخست متن را بشنو؛ سپس بگذار در تو سخن بگوید.",
     "parashaButton": "پاراشای هفته",
     "parashaDays": "به‌تفکیک روز",
+    "parashaHaftara": "هفتارا",
+    "parashaHaftaraSpecial": "هفتارای ویژهٔ این شبات",
+    "parashaHaftaraRegular": "هفتارای همیشگی {name}",
+    "parashaCustom": {
+      "ashkenazi": "اشکنازی",
+      "sephardi": "سفاردی"
+    },
+    "parashaSpecialDay": {
+      "roshJodesh": "روش حودش",
+      "majarJodesh": "پیش از روش حودش",
+      "shekalim": "شبات شکالیم",
+      "zajor": "شبات زاخور",
+      "para": "شبات پارا",
+      "hajodesh": "شبات هحودش",
+      "hagadol": "شبات هگادول",
+      "shuva": "شبات شووا",
+      "januca": "حنوکا",
+      "tresSemanas": "سه هفتهٔ سوگ"
+    },
+    "parashaConnections": "پیوندها",
+    "parashaConnectionsHint": "همین‌جا در کنار باز می‌شود، بی‌آنکه جایت را گم کنی",
+    "parashaGroup": {
+      "mishna": "میشنا",
+      "comentaristas": "مفسران",
+      "mitzvot": "کتاب‌های فرمان‌ها",
+      "musar": "موسار",
+      "filosofia": "فلسفهٔ یهودی"
+    },
     "nextChapter": "باب بعدی",
     "kabbalahMode": "حالت کابالیستی",
     "sugText": "متن",

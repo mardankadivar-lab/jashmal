@@ -98,6 +98,34 @@
     "meditation": "Be silent, before you speak. First listen to the text; then let it speak in you.",
     "parashaButton": "Weekly portion",
     "parashaDays": "By day",
+    "parashaHaftara": "Haftarah",
+    "parashaHaftaraSpecial": "Special haftarah this Shabbat",
+    "parashaHaftaraRegular": "Regular haftarah of {name}",
+    "parashaCustom": {
+      "ashkenazi": "Ashkenazi",
+      "sephardi": "Sephardi"
+    },
+    "parashaSpecialDay": {
+      "roshJodesh": "Rosh Chodesh",
+      "majarJodesh": "Erev Rosh Chodesh",
+      "shekalim": "Shabbat Shekalim",
+      "zajor": "Shabbat Zachor",
+      "para": "Shabbat Parah",
+      "hajodesh": "Shabbat HaChodesh",
+      "hagadol": "Shabbat HaGadol",
+      "shuva": "Shabbat Shuvah",
+      "januca": "Hanukkah",
+      "tresSemanas": "The Three Weeks"
+    },
+    "parashaConnections": "Connections",
+    "parashaConnectionsHint": "Opens right here, without losing your place",
+    "parashaGroup": {
+      "mishna": "Mishnah",
+      "comentaristas": "Commentators",
+      "mitzvot": "Books of the mitzvot",
+      "musar": "Mussar",
+      "filosofia": "Jewish philosophy"
+    },
     "nextChapter": "Next chapter",
     "kabbalahMode": "Kabbalistic mode",
     "sugText": "Text",

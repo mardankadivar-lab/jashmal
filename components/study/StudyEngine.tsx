@@ -26,7 +26,36 @@ import { requestStudy, StudyError } from "@/lib/study/studyClient";
 import { scanKabbalah, type KabMatch } from "@/lib/nodes/kabbalisticScanner";
 import { muestraTejidoCabalistico } from "@/lib/sources/filosofiaRef";
 import { requestTranslation } from "@/lib/i18n/translateClient";
-import { getParashaHashavua, type ParashaInfo } from "@/lib/infra/calendar";
+import { getParashaHashavua, type ParashaInfo, type HaftaraInfo } from "@/lib/infra/calendar";
+import { ORDEN_GRUPOS, type GrupoConexion } from "@/lib/relations/parashaConexiones";
+import { etiquetaConexion } from "@/lib/sources/conexionEtiqueta";
+
+// Clave de la especial (lib/sources/haftarotEspeciales.ts) → mensaje del día.
+const DIA_ESPECIAL: Record<string, string> = {
+  "rosh-jodesh": "roshJodesh",
+  "majar-jodesh": "majarJodesh",
+  shekalim: "shekalim",
+  zajor: "zajor",
+  para: "para",
+  hajodesh: "hajodesh",
+  hagadol: "hagadol",
+  shuva: "shuva",
+  "janucá-1": "januca",
+  "janucá-2": "januca",
+  "afliccion-1": "tresSemanas",
+  "afliccion-2": "tresSemanas",
+  "afliccion-3": "tresSemanas",
+};
+
+// Grupo de conexión → mensaje. Talmud, Midrash, Cabalá y Jasidut reutilizan
+// los nombres de las estanterías («categories»), para que se llamen igual en
+// todo el sitio.
+const GRUPO_CATEGORIA: Partial<Record<GrupoConexion, string>> = {
+  talmud: "Talmud",
+  midrash: "Midrash",
+  cabala: "Kabbalah",
+  jasidut: "Chasidut",
+};
 
 // Nodo de la Mente Cósmica para la búsqueda por concepto (subconjunto liviano).
 type NodeHit = { id: string; label: string; labelFa?: string; labelEn?: string; url?: string };
@@ -34,6 +63,7 @@ type NodeHit = { id: string; label: string; labelFa?: string; labelEn?: string; 
 export default function StudyEngine() {
   const locale = useLocale();
   const t = useTranslations("study");
+  const tCat = useTranslations("categories");
   const router = useRouter();
 
   const [category, setCategory] = useState<CategoryId | null>(null);
@@ -94,6 +124,9 @@ export default function StudyEngine() {
   const [wordMenu, setWordMenu] = useState<WordMenuAnchor | null>(null);
   // referencias cruzadas abiertas en el panel lateral (encadenables).
   const [openRefs, setOpenRefs] = useState<string[]>([]);
+  // etiqueta ya localizada de algunas refs del panel (las conexiones de la
+  // parashá), para que la pestaña no muestre el ref inglés de Sefaria.
+  const [refLabels, setRefLabels] = useState<Record<string, string>>({});
   // historial de refs visitados para el botón ←.
   const [refHistory, setRefHistory] = useState<string[]>([]);
   // ref del chat para enviar mensajes programáticamente (menú contextual).
@@ -125,6 +158,7 @@ export default function StudyEngine() {
       setStudyRef(null);
       setStudyError(null);
       setOpenRefs([]);
+      setRefLabels({}); // las etiquetas estaban en el idioma anterior
       setKabMatches([]);
     }
   }, [locale]);
@@ -219,6 +253,48 @@ export default function StudyEngine() {
     } finally {
       setSourceLoading(false);
     }
+  }
+
+  // Una conexión de la parashá se abre en el panel flotante, sin reemplazar
+  // el texto ni el estudio que el lector tiene delante.
+  function abrirConexion(ref: string, label: string) {
+    setRefLabels((prev) => ({ ...prev, [ref]: label }));
+    setOpenRefs((prev) => (prev.includes(ref) ? prev : [...prev, ref]));
+  }
+
+  function nombreGrupo(g: GrupoConexion): string {
+    const cat = GRUPO_CATEGORIA[g];
+    return cat ? tCat(cat) : t(`parashaGroup.${g}`);
+  }
+
+  // Chips de una fila de haftará: uno por ref (una haftará puede tener dos
+  // trozos). La costumbre solo se dice cuando hay más de una lectura.
+  function chipsHaftara(items: HaftaraInfo[]) {
+    const conCostumbre = items.length > 1;
+    return items.map((h) => (
+      <span key={h.costumbres.join("+") + h.refs.join("|")} className="inline-flex flex-wrap items-center gap-1">
+        {h.refs.map((r, i) => {
+          const label = localizedRef(r, locale);
+          const costumbre = conCostumbre
+            ? `${h.costumbres.map((c) => t(`parashaCustom.${c}`)).join(" · ")} · `
+            : "";
+          return (
+            <span key={r} className="inline-flex items-center gap-1">
+              {i > 0 && <span className="text-xs text-gold/40">+</span>}
+              <button
+                type="button"
+                onClick={() => loadRef(r, true)}
+                title={label}
+                className="rounded-md border border-gold/20 px-2 py-0.5 text-start text-xs text-parchment/80 transition-all hover:border-gold/60 hover:bg-gold/10 hover:text-gold"
+              >
+                {i === 0 ? costumbre : ""}
+                {label}
+              </button>
+            </span>
+          );
+        })}
+      </span>
+    ));
   }
 
   // Volver al ref anterior (botón ←).
@@ -889,6 +965,72 @@ export default function StudyEngine() {
                 ))}
               </div>
             )}
+
+            {/* Haftará: la de ESTE Shabat (lo que da Sefaria para la fecha) y,
+                si este Shabat se lee una especial, también la regular de la
+                parashá. Se abre como estudio, igual que las aliyot. */}
+            {parasha.haftarot && parasha.haftarot.semana.length > 0 && (() => {
+              const { semana, regular } = parasha.haftarot;
+              const especial = semana.find((h) => h.especial);
+              const dia = especial?.especial ? DIA_ESPECIAL[especial.especial] : undefined;
+              return (
+                <div className="mt-2 space-y-1.5 border-t border-gold/10 pt-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-xs text-muted/70">
+                      {especial
+                        ? `${t("parashaHaftaraSpecial")}${dia ? ` · ${t(`parashaSpecialDay.${dia}`)}` : ""}`
+                        : t("parashaHaftara")}
+                      :
+                    </span>
+                    {chipsHaftara(semana)}
+                  </div>
+                  {especial && regular.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-xs text-muted/70">
+                        {t("parashaHaftaraRegular", { name: parasha.name })}:
+                      </span>
+                      {chipsHaftara(regular)}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
+
+            {/* Conexiones: las fuentes clásicas que Sefaria reúne para esta
+                parashá, por estantería. Se abren en el panel flotante, sin
+                perder el lugar. Nunca el título inglés que Sefaria les pone. */}
+            {parasha.conexiones && parasha.conexiones.length > 0 && (
+              <div className="mt-2 border-t border-gold/10 pt-2">
+                <p className="mb-1.5 text-xs text-muted/70">{t("parashaConnections")}:</p>
+                <div className="space-y-1.5">
+                  {ORDEN_GRUPOS.map((g) => {
+                    const lista = parasha.conexiones!.filter((c) => c.grupo === g);
+                    if (lista.length === 0) return null;
+                    return (
+                      <div key={g} className="flex flex-wrap items-center gap-1.5">
+                        <span className="me-0.5 font-cinzel text-[10px] uppercase tracking-widest text-gold/80">
+                          {nombreGrupo(g)}
+                        </span>
+                        {lista.map((c) => {
+                          const label = etiquetaConexion(c, locale);
+                          return (
+                            <button
+                              key={c.ref}
+                              type="button"
+                              onClick={() => abrirConexion(c.ref, label)}
+                              title={c.heRef ? `${label} · ${c.heRef} — ${t("parashaConnectionsHint")}` : t("parashaConnectionsHint")}
+                              className="rounded-md border border-gold/20 px-2 py-0.5 text-start text-xs text-parchment/80 transition-all hover:border-gold/60 hover:bg-gold/10 hover:text-gold"
+                            >
+                              {label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         )}
 
@@ -1045,19 +1187,6 @@ export default function StudyEngine() {
             {muestraTejidoCabalistico(studyRef) && (
               <TejidoCabalistico matches={kabMatches} locale={locale} />
             )}
-            {/* Panel de referencias cruzadas — aparece justo debajo del estudio
-                (antes estaba fuera de esta columna y se veía lejos del clic).
-                El scroll automático (useEffect sobre openRefs) lo trae a la vista. */}
-            {openRefs.length > 0 && (
-              <div ref={refPanelRef} className="scroll-mt-20">
-                <RefPanel
-                  refs={openRefs}
-                  onClose={(ref) => setOpenRefs((prev) => prev.filter((r) => r !== ref))}
-                  onOpenRef={(ref) => setOpenRefs((prev) => prev.includes(ref) ? prev : [...prev, ref])}
-                  onNavigate={(ref) => loadRef(ref, true)}
-                />
-              </div>
-            )}
             {/* AudioPlayer desactivado temporalmente — pendiente de grabar voz en persa.
             <AudioPlayer study={study} /> */}
             {hasNext() && (
@@ -1073,6 +1202,20 @@ export default function StudyEngine() {
               </div>
             )}
             {studyRef && <BeitMidrash studyRef={studyRef} />}
+          </div>
+        )}
+        {/* Panel de referencias cruzadas. Es flotante (position: fixed), así que
+            no depende de que haya un estudio en pantalla: las conexiones de la
+            parashá se abren aquí aunque el lector aún no haya estudiado nada. */}
+        {openRefs.length > 0 && (
+          <div ref={refPanelRef} className="scroll-mt-20">
+            <RefPanel
+              refs={openRefs}
+              labels={refLabels}
+              onClose={(ref) => setOpenRefs((prev) => prev.filter((r) => r !== ref))}
+              onOpenRef={(ref) => setOpenRefs((prev) => prev.includes(ref) ? prev : [...prev, ref])}
+              onNavigate={(ref) => loadRef(ref, true)}
+            />
           </div>
         )}
       </section>

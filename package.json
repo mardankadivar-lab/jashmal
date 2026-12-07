@@ -26,7 +26,9 @@
     "palabras:check": "node scripts/check-palabras.mjs",
     "rastro:check": "node scripts/check-rastro.mjs",
     "filosofia:check": "node scripts/check-filosofia.mjs",
-    "puerta:check": "node scripts/check-puerta-midrash.mjs"
+    "puerta:check": "node scripts/check-puerta-midrash.mjs",
+    "parasha:tabla": "node scripts/gen-tabla-haftarot.mjs",
+    "parasha:check": "node scripts/check-parasha.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.100.1",

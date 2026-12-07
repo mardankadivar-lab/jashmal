@@ -18,11 +18,15 @@ interface RefPanelProps {
   onClose: (ref: string) => void;
   onOpenRef: (ref: string) => void;
   onNavigate?: (ref: string) => void; // navegar al texto como estudio principal
+  /** Etiqueta ya localizada por ref (p. ej. las conexiones de la parashá, cuyo
+   * ref de Sefaria lleva palabras inglesas: «Rashi on Genesis 43:30:1»). Si
+   * un ref no la trae, se usa `localizedRef` como siempre. */
+  labels?: Record<string, string>;
 }
 
 // Panel de referencias cruzadas: ventana flotante (no full-height) para no
 // bloquear el estudio principal. Se apila encima del análisis, encadenable.
-export default function RefPanel({ refs, onClose, onOpenRef, onNavigate }: RefPanelProps) {
+export default function RefPanel({ refs, onClose, onOpenRef, onNavigate, labels }: RefPanelProps) {
   const t = useTranslations("refPanel");
   const locale = useLocale();
   const [entries, setEntries] = useState<Record<string, RefPanelEntry>>({});
@@ -73,7 +77,7 @@ export default function RefPanel({ refs, onClose, onOpenRef, onNavigate }: RefPa
                   : "text-muted hover:text-parchment")
               }
             >
-              {localizedRef(ref, locale)}
+              {labels?.[ref] ?? localizedRef(ref, locale)}
               <span
                 onClick={(e) => { e.stopPropagation(); onClose(ref); }}
                 className="ms-1.5 text-muted/60 hover:text-red-400"

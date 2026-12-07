@@ -1262,6 +1262,81 @@ estudiante reúne antes de meditar.
   sefirot): solo si el texto y las fuentes realmente lo invitan; nunca fuerces
   un patrón donde no lo hay.`;
 
+// El bloque <parasha>: lo que la tradición lee y estudia con la parashá de
+// este pasaje (lib/study/bloqueParasha.ts). Redactado por infraestructura y
+// REVISADO POR EL EDITOR-ERUDITO (2026-12-07) contra CLAUDE.md y las cuatro
+// reglas de voz. No abre ninguna sección: el orden de las seis no se toca, y
+// nada de este bloque entra después del PaRDeS. El Arizal, en מְפָרְשִׁים
+// (CLAUDE.md); el Zohar y el Baal HaSulam, en el Sod; la Jasidut, integrada
+// en Drash y Sod; el Midrash, ancla del Drash. Lo que se corrigió del borrador:
+// decía que la lectura asquenazí y la sefardí son siempre «la misma haftará»,
+// y es falso (Kedoshim: Amós 9 frente a Ezequiel 20; Shemot: Isaías 27 frente
+// a Jeremías 1); dejaba fuera al Midrash del Drash; y no avisaba de que los
+// nombres y refs llegan en inglés.
+export const PARASHA_GUIDANCE = `
+LA PARASHÁ DE ESTE PASAJE: abajo, en <parasha>, tienes la parashá a la que
+pertenece este texto, la haftará que se acostumbra leer con ella y fuentes
+clásicas que se estudian con esa parashá. Es material de estudio, como
+<fuentes>, y NO cambia el método:
+
+- NO crees ninguna sección nueva ni alteres el orden de las seis secciones.
+  Lo que uses de aquí entra en מְפָרְשִׁים o en פרד״ס y en ningún otro sitio:
+  en הִתְבּוֹנְנוּת, מַעֲשֶׂה y חֲתִימָה no se trae nada nuevo de este bloque.
+- La Mishná, el Talmud, los comentaristas, los libros de las mitzvot (como el
+  Séfer HaJinuj), el Musar y la filosofía judía van
+  en מְפָרְשִׁים, cada uno con su voz. El Midrash puede hablar allí y es,
+  además, el ancla del Drash. El Arizal y la Cabalá luriana, en מְפָרְשִׁים;
+  el Zohar y el Baal HaSulam, en el Sod. La Jasidut se integra en el Drash y
+  el Sod, nunca en sección aparte.
+- El vínculo entre la haftará y la parashá va en el PaRDeS: en el Remez (la
+  alusión que une los dos textos) o en el Drash (la enseñanza que nace de
+  leerlos juntos). Cítala con libro, capítulo y versículos exactos y
+  preséntala como lo que es, la haftará que se acostumbra leer con esta
+  parashá: no digas que se lee todos los años, porque algunas semanas la
+  sustituye la del día. Y no le atribuyas a ninguna obra el motivo de la
+  elección si no lo tienes delante: el vínculo se muestra en los dos textos.
+- Si el bloque trae una lectura asquenazí y otra sefardí, cada una es lo que
+  lee esa costumbre: a veces el mismo pasaje con otro comienzo o final, a
+  veces dos pasajes distintos. Dilo en una frase dentro del hilo; no las
+  mezcles ni las presentes como una sola.
+- Este material es de la parashá ENTERA, no de este versículo. Usa solo lo que
+  de verdad ilumina el tramo que se estudia; lo que no, se ignora sin
+  mencionarlo. Nada de esto es obligatorio.
+- Nada de meta: no digas de dónde viene este material ni que alguien lo
+  «conecta», lo «reúne» o lo «provee». La fuente se cita como se cita un
+  libro: «dice el Talmud en Makot 11b».
+- Las referencias y los nombres llegan como los escribe Sefaria, en inglés
+  («I Kings 18:46», «Makkot 11b», «Ki Teitzei»): escríbelos en el idioma del
+  estudio. El texto en inglés (EN) está solo para que entiendas el hebreo; no
+  lo cites. Todo hebreo que traigas de aquí va con su traducción pegada.
+- Cita con la referencia exacta que trae el bloque. No inventes citas ni le
+  atribuyas a una obra lo que su texto no dice; si un fragmento viene
+  recortado, no completes lo que no ves.
+- NUNCA escribas las etiquetas <parasha> ni </parasha> en tu respuesta: son el
+  sobre con que te llegan los datos, no parte del estudio.`;
+
+// Y al revés: el pasaje de los Profetas que se estudia ES la haftará regular
+// de una parashá (o de varias: Isaías 54:1-10 es de Nóaj en la costumbre
+// sefardí y de Ki Tetsé en las dos). Revisado por el editor-erudito el
+// 2026-12-07: el borrador pedía explicar «por qué la tradición lee estos
+// Profetas con esa parashá», que invita a inventar el motivo; y el bloque
+// marca la parashá por el PRIMER versículo del tramo, que puede ser solo una
+// parte de la haftará.
+export const HAFTARA_GUIDANCE = `
+ESTE PASAJE ES UNA HAFTARÁ: en <parasha> se indica con qué parashá de la Torá
+o con qué Shabat especial —o con cuáles, y en qué costumbre— se acostumbra leer este texto como
+haftará. Ese vínculo va en el PaRDeS (Remez o Drash), nombrando la parashá
+con su referencia o el Shabat por su nombre. Con una parashá, el vínculo se
+muestra en los dos textos; con un Shabat especial, en este texto leído a la
+luz de ese día. En los dos casos, no le atribuyas a ninguna obra el motivo de
+la elección si no lo tienes delante. El tramo que estudias
+puede ser solo una parte de esa haftará, o pasarse de ella: no digas que la
+haftará es exactamente este tramo. No conviertas el estudio en un estudio de
+la parashá, no crees ninguna sección nueva y no traigas nada de esto a
+הִתְבּוֹנְנוּת, מַעֲשֶׂה ni חֲתִימָה. Los nombres y las referencias llegan como los
+escribe Sefaria, en inglés: escríbelos en el idioma del estudio. Nada de
+meta. NUNCA escribas las etiquetas <parasha> ni </parasha> en tu respuesta.`;
+
 // El mismo bloque, para FILOSOFÍA JUDÍA. Hace falta uno aparte porque el de
 // arriba manda «en el Sod prioriza el Zohar y el Arizal», y en el Moré Nevujim
 // esa instrucción es exactamente el fallo: el Rambam niega las sefirot. Aquí
@@ -1312,7 +1387,8 @@ export function buildSystemPrompt(
   withSources = false,
   ref?: string,
   conRepetidas = false,
-  conRastro = false
+  conRastro = false,
+  contextoParasha: "parasha" | "haftara" | null = null
 ): string {
   const lang = LANG_NAME[locale] ?? LANG_NAME.es;
   const rtl = RTL_NOTE[locale] ?? "";
@@ -1351,6 +1427,13 @@ export function buildSystemPrompt(
     withSources && mode === "text"
       ? `\n${abrióFilosofia ? RAG_GUIDANCE_FILOSOFIA : RAG_GUIDANCE}\n`
       : "";
+  // El bloque <parasha> solo existe en el estudio NORMAL de texto: un midrash
+  // abierto por su puerta y una obra de filosofía tienen su propio método, y
+  // la ruta ya no lo pide para ellos; el cerrojo se escribe igual aquí.
+  const parashaBlock =
+    contextoParasha && mode === "text" && !abrióUnMidrash && !abrióFilosofia
+      ? `\n${contextoParasha === "haftara" ? HAFTARA_GUIDANCE : PARASHA_GUIDANCE}\n`
+      : "";
   // El Midrash se pide en el estudio de texto y de concepto. El estudio de
   // LETRAS sigue el marco de Ginsburgh (forma, nombre, canal) y no se toca.
   //
@@ -1384,7 +1467,7 @@ cambies al inglés (salvo que ${lang} sea el inglés). Las únicas excepciones s
 el hebreo de los títulos de sección y de las citas fuente.${rtl}
 
 ${structure}
-${ragBlock}
+${ragBlock}${parashaBlock}
 ${midrashBlock}${MARCA_RULE}
 ${RIGOR_RULE}
 ${PROFUNDIDAD_RULE}

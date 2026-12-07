@@ -28,6 +28,7 @@ import { getText } from "@/lib/sources/sefaria";
 import type { Mark } from "@/lib/sources/proseMarks";
 import { checkRateLimit, clientIp } from "@/lib/infra/rateLimit";
 import { gatherSources, formatSourcesForPrompt } from "@/lib/relations/related";
+import { bloqueParasha, datosParasha, type DatosParasha } from "@/lib/study/bloqueParasha";
 
 export const runtime = "nodejs";
 // 300s (máximo de Vercel Pro): un estudio profundo con 8000 tokens puede tardar
@@ -78,11 +79,16 @@ function originAllowed(req: Request): boolean {
   return allowed.includes(origin);
 }
 
+// El bloque de la parashá es un extra: si Sefaria tarda más que esto, el
+// estudio arranca sin él.
+const PRESUPUESTO_PARASHA_MS = 12000;
+
 function buildUserPrompt(
   body: StudyRequest,
   sourcesBlock: string,
   repetidasBlock: string,
-  rastroBlock: string
+  rastroBlock: string,
+  parashaBlock = ""
 ): string {
   if (body.mode === "letter") {
     return `Estudia la letra hebrea: ${body.letter ?? body.term ?? ""}.`;
@@ -109,12 +115,15 @@ El estudiante llegó a «${c.toLabel}» viajando desde «${c.fromLabel}» en la 
   // Y el rastro de una palabra por el Tanaj, también en su sobre: son
   // direcciones ya buscadas por el código, y el motor no puede añadir ninguna.
   const rastro = rastroBlock ? `\n\n<rastro_palabras>\n${rastroBlock}\n</rastro_palabras>` : "";
+  // Lo que se lee y se estudia con la parashá del pasaje (haftará y fuentes
+  // de la parashá), también en su sobre.
+  const parasha = parashaBlock ? `\n\n<parasha>\n${parashaBlock}\n</parasha>` : "";
   return `Referencia: ${body.ref ?? "(sin referencia)"}
 
 Texto fuente (hebreo):
 ${body.hebrewText ?? ""}
 
-Analiza este pasaje según la estructura indicada.${repetidas}${rastro}${sources}`;
+Analiza este pasaje según la estructura indicada.${repetidas}${rastro}${sources}${parasha}`;
 }
 
 export async function POST(req: Request) {
@@ -145,15 +154,47 @@ export async function POST(req: Request) {
   const depth: StudyDepth = body.depth === "deep" ? "deep" : "quick";
 
   // Modo profundo: recolectar fuentes reales de Sefaria.
+  //
+  // Y, en el estudio NORMAL de texto, lo que se lee con la parashá del pasaje
+  // (su haftará regular y las fuentes que Sefaria elige para esa parashá).
+  // Mismas condiciones que las fuentes, menos el midrash abierto por su puerta
+  // y la filosofía judía (cada uno tiene su método) y el modo cabalístico del
+  // Árbol (su prompt es otro). Va EN PARALELO con gatherSources para no
+  // alargar la espera, y con su propio tiempo límite: es un extra.
   let sourcesBlock = "";
   let sourcesUsed = 0;
+  let parashaBlock = "";
+  let contextoParasha: "parasha" | "haftara" | null = null;
   if (depth === "deep" && mode === "text" && body.ref) {
-    try {
-      const sources = await gatherSources(body.ref);
-      sourcesUsed = sources.length;
-      sourcesBlock = formatSourcesForPrompt(sources);
-    } catch (err) {
-      console.error("gatherSources error", err);
+    const ref = body.ref;
+    const conParasha =
+      !esRefDeMidrash(ref) && !esRefDeFilosofia(ref) && body.context !== "kabbalah";
+    const [sources, datos] = await Promise.all([
+      gatherSources(ref).catch((err) => {
+        console.error("gatherSources error", err);
+        return [];
+      }),
+      conParasha
+        ? Promise.race<DatosParasha | null>([
+            datosParasha(ref).catch((err) => {
+              console.error("bloque parasha error", err);
+              return null;
+            }),
+            new Promise<null>((r) => setTimeout(() => r(null), PRESUPUESTO_PARASHA_MS)),
+          ])
+        : Promise.resolve(null),
+    ]);
+    sourcesUsed = sources.length;
+    sourcesBlock = formatSourcesForPrompt(sources);
+    // Lo que ya llega por <fuentes> no se repite en <parasha>.
+    const bloque = bloqueParasha(datos, sources.map((s) => s.ref));
+    if (bloque) {
+      parashaBlock = bloque.texto;
+      contextoParasha = bloque.tipo;
+      console.log(
+        `[study] parashá${bloque.tipo === "haftara" ? " (el pasaje es su haftará)" : ""} ${bloque.parasha}: ` +
+          `haftará=${bloque.conHaftara ? "sí" : "no"} fuentes de la parashá=${bloque.fuentes}`
+      );
     }
   }
 
@@ -222,7 +263,9 @@ export async function POST(req: Request) {
   // estudio DE un midrash lleva también el margen ancho aunque esa vez no
   // traiga fuentes: el método ampliado tiene más secciones que desplegar.
   const maxTokens =
-    withSources || esRefDeMidrash(body.ref) || esRefDeFilosofia(body.ref) ? 8000 : 7500;
+    withSources || parashaBlock || esRefDeMidrash(body.ref) || esRefDeFilosofia(body.ref)
+      ? 8000
+      : 7500;
 
   // Modo cabalístico (viene del Árbol de la Vida) o modo estándar PaRDeS
   const isKabbalah = body.context === "kabbalah" && !!body.sefiraId && mode === "text";
@@ -262,9 +305,10 @@ export async function POST(req: Request) {
           withSources,
           body.ref,
           repetidasBlock.length > 0,
-          rastroBlock.length > 0
+          rastroBlock.length > 0,
+          contextoParasha
         );
-  const userPrompt = buildUserPrompt(body, sourcesBlock, repetidasBlock, rastroBlock);
+  const userPrompt = buildUserPrompt(body, sourcesBlock, repetidasBlock, rastroBlock, parashaBlock);
 
   // --- STREAMING: el texto aparece progresivamente mientras Claude genera. ---
   // Esto evita el timeout en Farsi/textos largos (el modelo puede tardar 90-120s).
