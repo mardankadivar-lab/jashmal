@@ -853,6 +853,97 @@ export const PODCAST_EPISODES: PodcastEpisode[] = [
     durationSec: 1066,
     spotifyShowUrl: SPOTIFY_SHOW_ES,
   },
+  {
+    slug: "es-shamati-44",
+    locale: "es",
+    serie: "shamati",
+    season: 1,
+    episode: 44,
+    title:
+      "Te sientes perfecto, y aun así hay que medirse — Shamatí, Baal HaSulam",
+    description:
+      "Puedes sentirte bien y no estar bien. Baal HaSulam pide dos análisis: temor y amor, que llama mente, y ni un solo pensamiento para ti, que llama corazón.",
+    durationSec: 995,
+    spotifyShowUrl: SPOTIFY_SHOW_ES,
+  },
+  {
+    slug: "es-shamati-45",
+    locale: "es",
+    serie: "shamati",
+    season: 1,
+    episode: 45,
+    title:
+      "Aprender por amor o aprender por miedo — Shamatí, Baal HaSulam",
+    description:
+      "Unos estudian porque quieren saber; otros, porque temen no saber. Baal HaSulam dice que las dos puertas llevan a los secretos de la Torá, y que allí la alegría no distrae: llena.",
+    durationSec: 1001,
+    spotifyShowUrl: SPOTIFY_SHOW_ES,
+  },
+  {
+    slug: "es-shamati-46",
+    locale: "es",
+    serie: "shamati",
+    season: 1,
+    episode: 46,
+    title:
+      "Antes de enviar el correo, pusiste a la directora en copia — Shamatí, Baal HaSulam",
+    description:
+      "«Israel» y «las Naciones del Mundo» no son aquí pueblos: son el adentro y el afuera de cada persona. Un apunte de Shamatí sobre quién manda en ti cuando trabajas.",
+    durationSec: 948,
+    spotifyShowUrl: SPOTIFY_SHOW_ES,
+  },
+  {
+    slug: "es-shamati-47",
+    locale: "es",
+    serie: "shamati",
+    season: 1,
+    episode: 47,
+    title:
+      "Fuiste a visitarlo y contaste los minutos — Shamatí, Baal HaSulam",
+    description:
+      "Fuiste a ver a tu tío al hogar de ancianos y contaste los minutos. Baal HaSulam dice que la grandeza del Creador se encuentra abajo, y que lo primero es pedir ver lo que te falta.",
+    durationSec: 1008,
+    spotifyShowUrl: SPOTIFY_SHOW_ES,
+  },
+  {
+    slug: "es-shamati-48",
+    locale: "es",
+    serie: "shamati",
+    season: 1,
+    episode: 48,
+    title:
+      "Te preguntaron para qué te sirve, y no supiste qué decir — Shamatí, Baal HaSulam",
+    description:
+      "Te preguntaron para qué te sirve lo que estudias, y no supiste contestar. Baal HaSulam dice que sin preguntas no tendrías ni el nombre de fe.",
+    durationSec: 1007,
+    spotifyShowUrl: SPOTIFY_SHOW_ES,
+  },
+  {
+    slug: "es-shamati-49",
+    locale: "es",
+    serie: "shamati",
+    season: 1,
+    episode: 49,
+    title:
+      "Cuando te arrepientes de lo bueno que hiciste — Shamatí, Baal HaSulam",
+    description:
+      "Once años sosteniendo una casa, y una noche la frase: «¿y todo esto para qué?». Baal HaSulam la llama una cáscara de la mente, y el Talmud le pone nombre: arrepentirse de lo bueno que hiciste.",
+    durationSec: 986,
+    spotifyShowUrl: SPOTIFY_SHOW_ES,
+  },
+  {
+    slug: "es-shamati-50",
+    locale: "es",
+    serie: "shamati",
+    season: 1,
+    episode: 50,
+    title:
+      "La canción triste que antes no podías oír — Shamatí, Baal HaSulam",
+    description:
+      "La misma canción triste que un día no podías oír, años después la cantas sonriendo. Baal HaSulam dice que así son los dos estados del mundo, y que nada de eso es casualidad.",
+    durationSec: 1276,
+    spotifyShowUrl: SPOTIFY_SHOW_ES,
+  },
 
   // ── Tanya ───────────────────────────────────────────────────────────────
   {

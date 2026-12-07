@@ -1,0 +1,2 @@
+Shamatí 46 (traducción Bnei Baruch; «Lo escuché», el apunte no lleva fecha) · Baal HaSulam, Introducción al Libro del Zohar §66-67 · Baal HaSulam, Talmud Éser HaSefirot (Estudio de las Diez Sefirot): parte I, términos 2; parte II, términos 15; parte X, términos 29 y 59; parte XVI, términos 28, 130 y 132 · Jastrow y Ben Yehuda, s.v. פנים · Jagigá 15b · Sucá 52a-52b · 2 Samuel 12:4 · Berajot 27b-28a, con Rashi
+Las referencias las pone el estudio: el apunte no cita ni un versículo ni un folio. Ninguna gematría.

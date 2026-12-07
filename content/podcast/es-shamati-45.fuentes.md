@@ -1,0 +1,2 @@
+Shamatí 45 (traducción Bnei Baruch; «Lo escuché el 1 de Elul, 5 de septiembre de 1948», Rosh Jódesh Elul 5708) · Maimónides, Mishné Torá, Fundamentos de la Torá 2:2 · Pirkei Avot 3:9 y 3:17 · Zohar, Behar (sobre Levítico 25:55) · Pirkei Avot 6:1 · Eruvín 53b-54a con Proverbios 4:22 y 2 Samuel 23:5 · Pirkei Avot 1:2 con Bartenura · Mishná Sanedrín 6:5 con Bartenura · Pirkei Avot 1:3 · Rashi sobre Éxodo 33:11
+Las fuentes las pone el estudio, no Baal HaSulam: el apunte no cita ni un versículo. Ninguna gematría.

@@ -1,0 +1,2 @@
+Shamatí 44 (traducción Bnei Baruch) · Malaquías 1:6-8 con Rashi, Radak, Ibn Ezra y Malbim · Génesis 6:5 · Brown-Driver-Briggs, s.v. lev · Sanedrín 106b con Rashi y Marit HaAyin del Jidá · 1 Samuel 16:6-7 y 16:11 · Salmos 25:14 · Berajot 20a · Hajsharat haAvrejim 5:21 (Rabí Kalonymus Kalman Shapira) · Mesilat Yesharim, capítulo 16 (Ramjal) · Jeremías 17:9-10 con Rashi
+Los folios los pone el estudio, no Baal HaSulam: el apunte cita un versículo y un dicho, sin referencia. Ninguna gematría.
