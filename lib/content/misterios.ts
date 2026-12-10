@@ -1213,6 +1213,25 @@ export const MISTERIOS: Misterio[] = [
     orden: 16.998,
   },
   {
+    // Vayigash (Gn 44:18–47:27), Shabat 9 de Tevet 5787 = 19 dic 2026, víspera
+    // del ayuno del 10 de Tevet. Va después de Miketz (fin-de-la-oscuridad,
+    // orden 16.999 en su propia rama): 16.9995 no choca con él. Sin número: el
+    // estudio no usa gematría. tituloFa/ganchoFa vacíos: solo español, y tri()
+    // marca la traducción pendiente. La fecha es la del montaje; si se publica
+    // otro día, se cambia al publicar.
+    slug: "rostro-con-rostro",
+    fecha: "2026-12-10",
+    he: "פָּנִים בְּפָנִים",
+    titulo: "De espaldas a rostro con rostro",
+    tituloFa: "",
+    gancho:
+      "Antes de darse a conocer, Yosef llora tres veces: la primera, dándoles la espalda a sus hermanos; la segunda, encerrado en un cuarto; la tercera, sin poder contenerse, tan fuerte que lo oye todo Egipto. Vayigash es la parashá del encuentro cara a cara. El Zóhar ve en ella a dos reyes que se acercan, y la Cabalá del Arí enseña que lo que estuvo de espaldas se separa con bondad para poder mirarse rostro con rostro.",
+    ganchoFa: "",
+    serie: "parasha",
+    color: "#8b6a3a",
+    orden: 16.9995,
+  },
+  {
     // Estudio propio de קָטֹנְתִּי, nacido del de Vayishlaj y encargado por
     // Mardan el 24-nov-2026: la pequeñez leída como MEDICIÓN de una conciencia
     // contra lo Infinito. Cierra el enlace {{study:katonti}} que el estudio
